@@ -10,4 +10,4 @@
 - [ ] Add accessible page animations and verify reading, themes, languages and calculator.
 - [ ] Existing member/admin data, dynamic settings, email and report uploads: blocked by missing exports and a separate secure backend migration.
 - [x] Fokus hanya top up saldo PayPal (rate Rp 18.500); convert dan layanan lain dihapus, SEO diperbarui.
-- [ ] Layanan Jasa Bayar, Pembuatan Akun, WD Limit: dihapus sementara, menunggu jawaban pengguna.
+- [x] Layanan Jasa Bayar, Pembuatan Akun, WD Limit: dihapus permanen atas konfirmasi pengguna.
