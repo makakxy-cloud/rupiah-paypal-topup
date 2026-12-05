@@ -11,3 +11,13 @@
 - [ ] Existing member/admin data, dynamic settings, email and report uploads: blocked by missing exports and a separate secure backend migration.
 - [x] Fokus hanya top up saldo PayPal (rate Rp 18.500); convert dan layanan lain dihapus, SEO diperbarui.
 - [x] Layanan Jasa Bayar, Pembuatan Akun, WD Limit: dihapus permanen atas konfirmasi pengguna.
+
+# Permintaan 6 Des: SEO, tampilan baru, login, lacak, admin, testimoni
+- [ ] Lovable Cloud: tabel pesanan, ulasan, profil, peran admin.
+- [ ] Login pelanggan dan admin (email + Google), halaman akun dengan riwayat pesanan.
+- [ ] Kalkulator menyimpan pesanan; lacak pesanan nyata dengan pembaruan otomatis.
+- [ ] Panel admin: konfirmasi pesanan, ubah status, kelola ulasan.
+- [ ] Ulasan asli dari database + testimoni mengambang real time (tanpa ulasan karangan).
+- [ ] SEO: halaman tersendiri untuk tiap artikel, artikel tambahan, peta situs otomatis.
+- [ ] Tampilan baru untuk seluruh halaman.
+- [ ] Menunggu pengguna: data pesanan lama dari database lama (email admin sudah diberikan; ulasan asli diunggah pemilik lewat panel admin).

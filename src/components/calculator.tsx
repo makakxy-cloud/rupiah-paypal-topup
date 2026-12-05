@@ -1,133 +1,127 @@
-import { usePreferences } from '@/components/preferences';
-import { useState } from 'react';
-import { Wallet, ArrowRight, MessageCircle, ShieldCheck, Info, X, Check } from 'lucide-react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { Link } from '@tanstack/react-router';
+import { ArrowRight, Check, MessageCircle, Search, ShieldCheck, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/components/auth-provider';
+import { usePreferences } from '@/components/preferences';
+import { myProfileQuery, rememberOrder } from '@/lib/orders';
 import { TOPUP_RATE, TOPUP_SERVICE, topupTotal, rupiah, whatsappUrl } from '@/lib/paypal';
-import { insertTransaction, type DbTransaction } from '@/lib/supabase';
+
+const METHODS = ['DANA', 'OVO', 'GoPay', 'ShopeePay', 'BCA', 'Mandiri', 'BNI', 'BRI', 'Bank lainnya'];
+const QUICK_AMOUNTS = [5, 10, 25, 50, 100];
+
+type Placed = { id: string; usd: number; total: number; method: string; email: string };
 
 export function Calculator() {
   const { tr } = usePreferences();
-  const [amount, setAmount] = useState('100');
-  const [target, setTarget] = useState('');
+  const { user } = useAuth();
+  const profile = useQuery({ ...myProfileQuery(user?.id ?? ''), enabled: Boolean(user) });
+  const [amount, setAmount] = useState('10');
   const [method, setMethod] = useState('DANA');
-  const [invoice, setInvoice] = useState(false);
-  const [orderId, setOrderId] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [email, setEmail] = useState('');
+  const [name, setName] = useState('');
+  const [whatsapp, setWhatsapp] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [placed, setPlaced] = useState<Placed | null>(null);
+
+  useEffect(() => {
+    if (!profile.data) return;
+    setName((v) => v || profile.data.full_name);
+    setWhatsapp((v) => v || profile.data.whatsapp);
+  }, [profile.data]);
 
   const usd = Number(amount) || 0;
-  const rate = TOPUP_RATE;
   const total = topupTotal(usd);
 
-  // SIMPAN OTOMATIS KE CLOUD DATABASE SUPABASE
-  const handleSubmit = async (e: React.FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-
-    const newId = `TC-${Math.floor(10000 + Math.random() * 90000)}`;
-    setOrderId(newId);
-
-    const newTransaction: DbTransaction = {
-      id: newId,
-      customer_name: target || 'Pelanggan',
-      whatsapp: target,
-      service: TOPUP_SERVICE,
-      amount_usd: usd,
-      total_idr: rupiah(total),
-      target_account: target,
-      status: 'Menunggu Saldo',
-    };
-
-    // Kirim langsung ke server internet Supabase
-    await insertTransaction(newTransaction);
-
-    setIsSubmitting(false);
-    setInvoice(true);
+    setBusy(true); setError('');
+    const { data, error: err } = await supabase.rpc('create_order', {
+      p_name: name, p_whatsapp: whatsapp, p_paypal_email: email, p_payment_method: method, p_amount_usd: usd, p_rate_idr: TOPUP_RATE,
+    });
+    setBusy(false);
+    if (err || !data) { setError(tr('Pesanan tidak tersimpan. Periksa isian Anda lalu coba lagi.')); return; }
+    rememberOrder(data);
+    setPlaced({ id: data, usd, total, method, email });
   };
 
-  const orderMessage = `Halo Admin TransferCepat, saya ingin konfirmasi pesanan.\nID Transaksi: ${orderId}\nLayanan: ${TOPUP_SERVICE}\nNominal top up: $${usd} USD\nRate: ${rupiah(rate)} per USD\nTotal bayar: ${rupiah(total)}\nBayar melalui: ${method}\nEmail PayPal tujuan: ${target}\nMohon diproses, terima kasih.`;
+  const message = placed
+    ? `Halo Admin Done Cogel, saya ingin konfirmasi pesanan.\nID Transaksi: ${placed.id}\nLayanan: ${TOPUP_SERVICE}\nNominal top up: $${placed.usd} USD\nRate: ${rupiah(TOPUP_RATE)} per USD\nTotal bayar: ${rupiah(placed.total)}\nBayar melalui: ${placed.method}\nEmail PayPal tujuan: ${placed.email}\nMohon diproses, terima kasih.`
+    : '';
 
   return (
-    <section className="calculator-band" id="kalkulator">
-      <div className="site-width calculator-layout">
-        <div className="calculator-intro">
-          <span className="eyebrow">{tr("KALKULATOR TOP UP PAYPAL")}</span>
-          <h2>{tr("Hitung dulu.")}<br/><span className="text-primary">{tr("Top up kemudian.")}</span></h2>
-          <p>{tr("Ketahui total Rupiah yang perlu Anda bayar.")}<br/>{tr("Transparan sejak awal, tanpa tebak-tebakan.")}</p>
-          <div className="calc-feature"><ShieldCheck size={19}/><span>{tr("Satu rate untuk semua nominal")}</span></div>
-          <div className="calc-feature"><Wallet size={19}/><span>{tr("Bayar lewat bank lokal & e-wallet Indonesia")}</span></div>
-          <div className="rate-notice"><Info size={15}/><span>{tr("Rate dapat berubah. Konfirmasi rate terbaru kepada admin sebelum melakukan pembayaran.")}</span></div>
+    <>
+      <form className="calculator" id="kalkulator" onSubmit={submit}>
+        <div className="calc-title">
+          <h2>{tr('Kalkulator Top Up')}</h2>
+          <span className="rate-pill">1 USD = {rupiah(TOPUP_RATE)}</span>
         </div>
 
-        <form className="calculator" onSubmit={handleSubmit}>
-          <div className="calc-title">
-            <h3>{tr("Kalkulator Top Up")}</h3>
-            <span>IDR <ArrowRight size={12}/> USD</span>
-          </div>
+        <label className="field" htmlFor="usd"><span>{tr('Nominal top up')}</span></label>
+        <div className="amount-input">
+          <span>$</span>
+          <input id="usd" type="number" min="1" max="100000" step="0.01" required value={amount} onChange={(e) => setAmount(e.target.value)} aria-label={tr('Nominal top up USD')} />
+          <span>USD</span>
+        </div>
+        <div className="chip-row" role="group" aria-label={tr('Pilih nominal cepat')}>
+          {QUICK_AMOUNTS.map((n) => (
+            <button key={n} type="button" className="chip" aria-pressed={usd === n} onClick={() => setAmount(String(n))}>${n}</button>
+          ))}
+        </div>
 
-          <div className="rates">
-            <span>{tr("Rate top up saldo PayPal")} <strong>{rupiah(TOPUP_RATE)}</strong></span>
-            <span>{tr("Berlaku untuk")} <strong>1 USD</strong></span>
-          </div>
+        <div className="form-row">
+          <label className="field"><span>{tr('Bayar melalui')}</span>
+            <select value={method} onChange={(e) => setMethod(e.target.value)}>{METHODS.map((m) => <option key={m} value={m}>{tr(m)}</option>)}</select></label>
+          <label className="field"><span>{tr('Email PayPal tujuan')}</span>
+            <input type="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nama@email.com" /></label>
+        </div>
+        <div className="form-row">
+          <label className="field"><span>{tr('Nama Anda')}</span>
+            <input required minLength={2} maxLength={120} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} /></label>
+          <label className="field"><span>{tr('Nomor WhatsApp')}</span>
+            <input required inputMode="tel" pattern="\+?[0-9 \-]{8,20}" autoComplete="tel" placeholder="08xxxxxxxxxx" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} /></label>
+        </div>
 
-          <label htmlFor="usd">{tr("Nominal top up")}</label>
-          <div className="amount-input">
-            <span>$</span>
-            <input id="usd" type="number" min="0.01" step="0.01" required value={amount} onChange={e=>setAmount(e.target.value)} aria-label={tr("Nominal top up USD")}/>
-            <span>USD</span>
-          </div>
+        <div className="calc-result">
+          <span>{tr('Total yang Anda bayar')}</span>
+          <output aria-live="polite">{rupiah(total)}</output>
+        </div>
 
-          <div className="calc-row">
-            <div>
-              <label htmlFor="method">{tr("Bayar melalui")}</label>
-              <select id="method" value={method} onChange={e => setMethod(e.target.value)}>
-                {['DANA','OVO','GoPay','ShopeePay','BCA','Mandiri','BNI','BRI','Bank lainnya'].map(m=><option key={m} value={m}>{tr(m)}</option>)}
-              </select>
-            </div>
-            <div>
-              <label htmlFor="target">{tr("Email PayPal tujuan")}</label>
-              <input id="target" type="email" required value={target} onChange={e=>setTarget(e.target.value)} placeholder="nama@email.com"/>
-            </div>
-          </div>
+        {error && <p className="form-error" role="alert">{error}</p>}
+        <Button className="order-button" type="submit" size="lg" disabled={busy}>
+          {busy ? tr('Menyimpan pesanan…') : tr('Buat pesanan top up')} <ArrowRight />
+        </Button>
+        <p className="calc-footnote"><ShieldCheck size={13} />{tr('Rate dapat berubah. Admin mengonfirmasi total sebelum Anda membayar.')}</p>
+      </form>
 
-          <div className="calc-result">
-            <span>{tr("Total yang Anda bayar")}<small>1 USD = {rupiah(rate)}</small></span>
-            <output aria-live="polite">{rupiah(total)}</output>
-          </div>
-
-          <Button className="order-button" type="submit" disabled={isSubmitting}>
-            <MessageCircle/>{isSubmitting ? 'Menyimpan ke Cloud...' : tr("Lanjutkan ke WhatsApp")} <ArrowRight/>
-          </Button>
-          <p className="calc-footnote"><ShieldCheck size={12}/>{tr("Pesanan dikonfirmasi langsung oleh admin")}</p>
-        </form>
-      </div>
-
-      {invoice && (
-        <div className="modal-backdrop" onClick={()=>setInvoice(false)}>
-          <div className="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-title" onClick={e=>e.stopPropagation()}>
-            <Button variant="ghost" size="icon" className="modal-close" aria-label={tr("Tutup ringkasan")} onClick={()=>setInvoice(false)}><X/></Button>
-            <span className="summary-icon"><Check/></span>
-            <span className="eyebrow">{tr("RINGKASAN PESANAN")}</span>
-            <h2 id="order-title">{tr("Siap dikonfirmasi.")}</h2>
-            <p>{tr("Pesanan Anda telah otomatis tersimpan di database online. Simpan ID transaksi ini untuk melacak status pesanan:")}</p>
+      {placed && (
+        <div className="modal-backdrop" onClick={() => setPlaced(null)}>
+          <div className="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-title" onClick={(e) => e.stopPropagation()}>
+            <Button variant="ghost" size="icon" className="modal-close" aria-label={tr('Tutup ringkasan')} onClick={() => setPlaced(null)}><X /></Button>
+            <span className="summary-icon"><Check /></span>
+            <span className="eyebrow">{tr('PESANAN TERSIMPAN')}</span>
+            <h2 id="order-title">{tr('Simpan ID transaksi Anda.')}</h2>
+            <p className="order-code">{placed.id}</p>
             <dl>
-              <div style={{ backgroundColor: 'var(--accent)', padding: '10px', borderRadius: '6px' }}>
-                <dt style={{ fontWeight: 800, color: 'var(--primary)' }}>{tr("ID Transaksi Online")}</dt>
-                <dd style={{ fontSize: '16px', color: 'var(--primary)', fontWeight: 800 }}>{orderId}</dd>
-              </div>
-              <div><dt>{tr("Layanan")}</dt><dd>{tr(TOPUP_SERVICE)}</dd></div>
-              <div><dt>{tr("Nominal top up")}</dt><dd>${usd} USD</dd></div>
-              <div><dt>{tr("Bayar melalui")}</dt><dd>{method}</dd></div>
-              <div><dt>{tr("Email PayPal tujuan")}</dt><dd>{target}</dd></div>
-              <div><dt>{tr("Total bayar")}</dt><dd>{rupiah(total)}</dd></div>
+              <div><dt>{tr('Layanan')}</dt><dd>{tr(TOPUP_SERVICE)}</dd></div>
+              <div><dt>{tr('Nominal top up')}</dt><dd>${placed.usd} USD</dd></div>
+              <div><dt>{tr('Bayar melalui')}</dt><dd>{placed.method}</dd></div>
+              <div><dt>{tr('Email PayPal tujuan')}</dt><dd>{placed.email}</dd></div>
+              <div><dt>{tr('Total bayar')}</dt><dd>{rupiah(placed.total)}</dd></div>
             </dl>
-            <Button asChild className="order-button">
-              <a href={whatsappUrl(orderMessage)} target="_blank" rel="noopener noreferrer">
-                <MessageCircle/>{tr("Kirim pesanan ke WhatsApp")} <ArrowRight/>
-              </a>
+            <Button asChild className="order-button" size="lg">
+              <a href={whatsappUrl(message)} target="_blank" rel="noopener noreferrer"><MessageCircle />{tr('Kirim pesanan ke WhatsApp')} <ArrowRight /></a>
             </Button>
+            <Button asChild variant="outline" className="order-button">
+              <Link to="/lacak" search={{ id: placed.id }}><Search />{tr('Lacak pesanan ini')}</Link>
+            </Button>
+            {!user && <p className="muted modal-hint">{tr('Masuk sebelum memesan agar pesanan tersimpan di riwayat akun Anda.')}</p>}
           </div>
         </div>
       )}
-    </section>
+    </>
   );
 }

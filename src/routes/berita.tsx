@@ -10,8 +10,7 @@ export const Route = createFileRoute('/berita')({
   head: () =>
     pageMetadata(
       'Warta PayPal untuk Pengguna Top Up',
-      'Informasi seputar kebijakan PayPal, kurs, dan keamanan transaksi yang perlu diketahui sebelum top up saldo PayPal.'
-    ),
+      'Informasi seputar kebijakan PayPal, kurs, dan keamanan transaksi yang perlu diketahui sebelum top up saldo PayPal.', '/berita'),
   component: BeritaPage,
 });
 
