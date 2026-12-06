@@ -15,6 +15,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader, SiteFooter } from "../components/site";
 import { Analytics } from "../components/analytics";
 import { PreferencesProvider } from "../components/preferences";
+import { AuthProvider } from "../components/auth-provider";
+import { FloatingTestimonials } from "../components/floating-testimonials";
 
 function NotFoundComponent() {
   return (
@@ -106,19 +108,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Top up saldo PayPal dengan rate Rp 18.500 per USD. Bayar pakai bank lokal atau e-wallet, terpercaya sejak 2018.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://transfercepat.com" },
-      {
-        property: "og:image",
-        content: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=1200&q=80",
-      },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap",
       },
     ],
   }),
@@ -137,6 +136,7 @@ function RootShell({ children }: { children: ReactNode }) {
     "alternateName": "Done Cogel",
     "url": "https://transfercepat.com",
     "logo": "https://transfercepat.com/favicon.svg",
+    "sameAs": ["https://t.me/paypaldonecogel"],
     "description":
       "Jasa top up saldo PayPal di Indonesia dengan rate Rp 18.500 per USD. Pembayaran lewat bank lokal dan dompet digital.",
     "telephone": "+6288274325328",
@@ -169,10 +169,13 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <PreferencesProvider>
-        <SiteHeader />
-        <Analytics />
-        <Outlet />
-        <SiteFooter />
+        <AuthProvider>
+          <SiteHeader />
+          <Analytics />
+          <Outlet />
+          <SiteFooter />
+          <FloatingTestimonials />
+        </AuthProvider>
       </PreferencesProvider>
     </QueryClientProvider>
   );

@@ -1,11 +1,13 @@
 import { usePreferences } from '@/components/preferences';
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowRight, ArrowUpRight, ShieldCheck, Zap, Send, Search } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Search, Send, ShieldCheck, Zap } from 'lucide-react';
+import { ArticleCard } from '@/components/content-page';
+import { blogArticles } from '@/lib/articles';
+import { SITE_URL } from '@/lib/metadata';
 import { Button } from '@/components/ui/button';
 import { BenefitsSection, TelegramSection } from '@/components/site';
 import { Calculator } from '@/components/calculator';
-import { TELEGRAM_URL } from '@/lib/paypal';
-import hero from '@/assets/payments-hero.jpg';
+import { TELEGRAM_URL, TOPUP_RATE, rupiah } from '@/lib/paypal';
 import content from '@/data/source-content.json';
 
 export const Route = createFileRoute('/')({
@@ -32,6 +34,16 @@ export const Route = createFileRoute('/')({
       { property: 'og:url', content: 'https://transfercepat.com' },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
+    links: [{ rel: 'canonical', href: `${SITE_URL}/` }],
+    scripts: [
+      {
+        type: 'application/ld+json',
+        children: JSON.stringify({
+          '@context': 'https://schema.org', '@type': 'WebSite', name: 'TransferCepat', alternateName: 'Done Cogel',
+          url: `${SITE_URL}/`, inLanguage: 'id',
+        }),
+      },
+    ],
   }),
   component: Home,
 });
@@ -41,133 +53,97 @@ function Home() {
 
   return (
     <>
-      {/* HERO SECTION */}
-      <section className="home-hero">
-        <img
-          className="hero-image"
-          src={hero}
-          alt="Jasa top up saldo PayPal dengan pembayaran bank lokal dan e-wallet"
-          width={1536}
-          height={1024}
-          fetchPriority="high"
-        />
-        <div className="site-width hero-inner">
+      <section className="hero">
+        <div className="site-width hero-grid">
           <div className="hero-copy">
-            <span className="hero-badge">
-              <ShieldCheck size={13} />
-              {tr("JASA TOP UP SALDO PAYPAL TERPERCAYA")}
-            </span>
-            <h1>
-              {tr("Top up saldo PayPal.")}<br />
-              <span className="text-primary">
-                {tr("Cepat. Mudah.")}<br />
-                {tr("Terpercaya.")}
-              </span>
-            </h1>
-            <p>
-              {tr("Isi saldo PayPal Anda dengan rate Rp 18.500 per USD. Bayar pakai transfer bank atau e-wallet lokal, saldo dikirim langsung ke email PayPal Anda. Melayani sejak 2018.")}
-            </p>
+            <span className="hero-badge"><ShieldCheck size={14} />{tr("JASA TOP UP SALDO PAYPAL TERPERCAYA")}</span>
+            <h1>{tr("Top up saldo PayPal.")} <em>{tr("Cepat. Mudah.")} {tr("Terpercaya.")}</em></h1>
+            <p>{tr("Isi saldo PayPal Anda dengan rate Rp 18.500 per USD. Bayar pakai transfer bank atau e-wallet lokal, saldo dikirim langsung ke email PayPal Anda. Melayani sejak 2018.")}</p>
+            <dl className="hero-stats">
+              <div><dt>{tr("Rate top up")}</dt><dd>{rupiah(TOPUP_RATE)}<small>/ USD</small></dd></div>
+              <div><dt>{tr("Proses")}</dt><dd>5–15<small>{tr("menit")}</small></dd></div>
+              <div><dt>{tr("Melayani sejak")}</dt><dd>2018</dd></div>
+            </dl>
             <div className="hero-actions">
-              <Button asChild size="lg">
-                <a href="#kalkulator">{tr("Top Up PayPal Sekarang")} <ArrowRight /></a>
-              </Button>
               <Button asChild size="lg" variant="outline">
-                <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
-                  <Send />{tr("Lihat Testimoni")} <ArrowUpRight />
-                </a>
+                <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer"><Send />{tr("Lihat Testimoni")} <ArrowUpRight /></a>
               </Button>
-            </div>
-            <div className="hero-trust">
-              <ShieldCheck size={14} />
-              <span>{tr("Sejak 2018")}</span>
-              <span>·</span>
-              <Zap size={13} />
-              <span>{tr("Proses 5–15 menit setelah bayar")}</span>
+              <Button asChild size="lg" variant="ghost"><Link to="/lacak"><Search />{tr("Lacak Pesanan")}</Link></Button>
             </div>
           </div>
+          <Calculator />
+        </div>
+        <div className="site-width payment-strip">
+          <span>{tr("Bayar top up lewat bank")} {tr("dan e-wallet favorit Anda")}</span>
+          <ul className="payment-logos">
+            {['BCA', 'Mandiri', 'BNI', 'BRI', 'DANA', 'OVO', 'GoPay', 'ShopeePay'].map((m) => <li key={m}>{m}</li>)}
+          </ul>
         </div>
       </section>
 
-      {/* STRIP METODE PEMBAYARAN */}
-      <div className="payment-strip">
-        <div className="site-width payment-inner">
-          <span>{tr("Bayar top up lewat bank")}<br />{tr("dan e-wallet favorit Anda")}</span>
-          <div className="payment-logos">
-            <span className="payment-blue">BCA</span>
-            <span>mandiri</span>
-            <span>BNI</span>
-            <span>BRI</span>
-            <span className="payment-blue">DANA</span>
-            <span>OVO</span>
-            <span className="payment-green">gopay</span>
-            <span className="payment-small">{tr("& lainnya")}</span>
-          </div>
-        </div>
-      </div>
-
-      {/* KEUNGGULAN TOP UP */}
       <BenefitsSection />
 
-      {/* KALKULATOR TOP UP */}
-      <Calculator />
-
-      {/* ALUR TOP UP TIGA LANGKAH */}
       <section className="section site-width">
-        <div className="section-centered centered-title">
+        <div className="section-heading">
           <span className="eyebrow">{tr("CARA TOP UP")}</span>
           <h2>{tr("Tiga langkah, beres.")}</h2>
         </div>
-        <div className="steps-grid">
+        <ol className="steps-grid">
           {[
             { t: 'Masukkan nominal top up', d: 'Hitung total pembayaran di kalkulator dengan rate Rp 18.500 per USD.' },
             { t: 'Konfirmasi dengan admin', d: 'Kirim detail pesanan via WhatsApp. Admin mengonfirmasi pesanan dan tujuan pembayaran.' },
             { t: 'Saldo PayPal masuk', d: 'Setelah pembayaran tervalidasi, saldo dikirim ke email PayPal Anda.' },
           ].map((s, i) => (
-            <div key={s.t}>
-              <span className="step-number">0{i + 1}</span>
+            <li key={s.t}>
+              <span className="step-number">{i + 1}</span>
               <h3>{tr(s.t)}</h3>
               <p>{tr(s.d)}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
-      {/* TESTIMONI TELEGRAM */}
       <TelegramSection />
 
-      {/* FAQ */}
-      <section className="section site-width faq-preview">
-        <div className="section-heading">
+      <section className="section site-width">
+        <div className="section-heading section-heading-row">
           <div>
-            <span className="eyebrow">{tr("PERTANYAAN UMUM")}</span>
-            <h2>{tr("Masih ada yang ingin ditanyakan?")}</h2>
+            <span className="eyebrow">{tr("BLOG & PANDUAN")}</span>
+            <h2>{tr("Pelajari sebelum top up.")}</h2>
           </div>
+          <Button asChild variant="outline"><Link to="/blog">{tr("Semua artikel")} <ArrowRight /></Link></Button>
         </div>
-        {content.faqItems.slice(0, 4).map((f) => (
-          <details key={f.q}>
-            <summary>{tr(f.q)}</summary>
-            <p>{tr(f.a)}</p>
-          </details>
-        ))}
-        <div className="faq-more">
-          <Button asChild variant="link">
-            <Link to="/faq">{tr("Lihat semua FAQ")} <ArrowRight /></Link>
-          </Button>
+        <div className="article-grid">
+          {blogArticles.slice(0, 6).map((a) => <ArticleCard key={a.slug} article={a} />)}
         </div>
       </section>
 
-      {/* BANNER BAWAH LACAK PESANAN */}
-      <div className="new-service-banner">
-        <div className="site-width new-service-inner">
-          <span>
-            <Search size={21} />
-            <span>{tr("Sudah memesan top up?")} <strong>{tr("Pantau statusnya di sini.")}</strong></span>
-          </span>
-          <Button asChild variant="link">
-            <Link to="/lacak">{tr("Lacak Pesanan")} <ArrowUpRight /></Link>
-          </Button>
+      <section className="section site-width faq-preview">
+        <div className="section-heading">
+          <span className="eyebrow">{tr("PERTANYAAN UMUM")}</span>
+          <h2>{tr("Masih ada yang ingin ditanyakan?")}</h2>
         </div>
-      </div>
+        <div className="faq-list">
+          {content.faqItems.slice(0, 4).map((f) => (
+            <details key={f.q}>
+              <summary>{tr(f.q)}</summary>
+              <p>{tr(f.a)}</p>
+            </details>
+          ))}
+        </div>
+        <Button asChild variant="link"><Link to="/faq">{tr("Lihat semua FAQ")} <ArrowRight /></Link></Button>
+      </section>
+
+      <section className="site-width">
+        <div className="cta-band">
+          <div>
+            <Zap size={22} />
+            <h2>{tr("Siap mengisi saldo PayPal Anda?")}</h2>
+            <p>{tr("Hitung total, buat pesanan, dan pantau prosesnya sampai saldo masuk.")}</p>
+          </div>
+          <Button asChild size="lg"><a href="#kalkulator">{tr("Top Up PayPal Sekarang")} <ArrowRight /></a></Button>
+        </div>
+      </section>
     </>
   );
 }
