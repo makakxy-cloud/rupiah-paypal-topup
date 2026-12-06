@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://transfercepat.com';
+export const SITE_URL = 'https://jasatoppay.com';
 
 /** Head tags for a public page. Pass the page's own path so search engines index it under its own address. */
 export function pageMetadata(title: string, description: string, path?: string) {
