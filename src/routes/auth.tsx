@@ -3,7 +3,6 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { LogIn, Mail, UserPlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
-import { lovable } from '@/integrations/lovable';
 import { useAuth } from '@/components/auth-provider';
 import { usePreferences } from '@/components/preferences';
 
@@ -68,8 +67,11 @@ function AuthPage() {
 
   const google = async () => {
     setError('');
-    const result = await lovable.auth.signInWithOAuth('google', { redirect_uri: `${window.location.origin}/auth` });
-    if (result.error) setError(tr('Masuk dengan Google gagal. Coba lagi.'));
+    const { error: err } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: `${window.location.origin}/auth` },
+    });
+    if (err) setError(tr('Masuk dengan Google gagal. Coba lagi.'));
   };
 
   const title = mode === 'masuk' ? 'Masuk ke akun Anda' : mode === 'daftar' ? 'Buat akun baru' : 'Lupa kata sandi';
