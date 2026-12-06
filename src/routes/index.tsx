@@ -31,7 +31,7 @@ export const Route = createFileRoute('/')({
           'Top up saldo PayPal dengan rate Rp 18.500 per USD. Bayar pakai bank lokal atau e-wallet, proses cepat dan aman.',
       },
       { property: 'og:type', content: 'website' },
-      { property: 'og:url', content: 'https://transfercepat.com' },
+      { property: 'og:url', content: 'https://jasatoppay.com' },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
     links: [{ rel: 'canonical', href: `${SITE_URL}/` }],
