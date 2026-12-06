@@ -134,8 +134,8 @@ function RootShell({ children }: { children: ReactNode }) {
     "@type": "FinancialService",
     "name": "TransferCepat",
     "alternateName": "Done Cogel",
-    "url": "https://transfercepat.com",
-    "logo": "https://transfercepat.com/favicon.svg",
+    "url": "https://jasatoppay.com",
+    "logo": "https://jasatoppay.com/favicon.svg",
     "sameAs": ["https://t.me/paypaldonecogel"],
     "description":
       "Jasa top up saldo PayPal di Indonesia dengan rate Rp 18.500 per USD. Pembayaran lewat bank lokal dan dompet digital.",
