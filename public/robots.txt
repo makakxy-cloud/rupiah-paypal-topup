@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://transfercepat.com/sitemap.xml
+Sitemap: https://jasatoppay.com/sitemap.xml
