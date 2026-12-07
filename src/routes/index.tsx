@@ -7,6 +7,7 @@ import { SITE_URL } from '@/lib/metadata';
 import { Button } from '@/components/ui/button';
 import { BenefitsSection, TelegramSection } from '@/components/site';
 import { Calculator } from '@/components/calculator';
+import { TopupFlow } from '@/components/topup-flow';
 import { TELEGRAM_URL, TOPUP_RATE, rupiah } from '@/lib/paypal';
 import content from '@/data/source-content.json';
 
@@ -83,25 +84,26 @@ function Home() {
 
       <BenefitsSection />
 
-      <section className="section site-width">
+      <section className="section site-width" aria-labelledby="services-title">
         <div className="section-heading">
-          <span className="eyebrow">{tr("CARA TOP UP")}</span>
-          <h2>{tr("Tiga langkah, beres.")}</h2>
+          <span className="eyebrow">{tr("LAYANAN KAMI")}</span>
+          <h2 id="services-title">{tr("Dua cara kami membantu Anda.")}</h2>
         </div>
-        <ol className="steps-grid">
-          {[
-            { t: 'Masukkan nominal top up', d: 'Hitung total pembayaran di kalkulator dengan rate Rp 18.500 per USD.' },
-            { t: 'Konfirmasi dengan admin', d: 'Kirim detail pesanan via WhatsApp. Admin mengonfirmasi pesanan dan tujuan pembayaran.' },
-            { t: 'Saldo PayPal masuk', d: 'Setelah pembayaran tervalidasi, saldo dikirim ke email PayPal Anda.' },
-          ].map((s, i) => (
-            <li key={s.t}>
-              <span className="step-number">{i + 1}</span>
-              <h3>{tr(s.t)}</h3>
-              <p>{tr(s.d)}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="service-duo">
+          <a href="#kalkulator">
+            <h3>{tr("Top Up Saldo PayPal")}</h3>
+            <p>{tr("Saldo dikirim ke akun PayPal Anda dengan rate Rp 18.500 per USD.")}</p>
+            <span>{tr("Top Up PayPal Sekarang")} <ArrowRight size={16} /></span>
+          </a>
+          <Link to="/jasa-bayar">
+            <h3>{tr("Jasa Bayar Belanja")}</h3>
+            <p>{tr("Admin membayarkan belanja Anda di website luar negeri. Cukup kirim tautannya.")}</p>
+            <span>{tr("Lihat Jasa Bayar")} <ArrowRight size={16} /></span>
+          </Link>
+        </div>
       </section>
+
+      <TopupFlow />
 
       <TelegramSection />
 

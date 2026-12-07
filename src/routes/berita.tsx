@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { Calendar, RefreshCw, TrendingUp, ShieldAlert, Globe, ArrowRight, Landmark, Lock, FileCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PageHeading } from '@/components/site';
@@ -54,7 +54,7 @@ const FAKTA_BERITA_PAYPAL = [
 ];
 
 function BeritaPage() {
-  const { tr } = usePreferences();
+  const { tr, language } = usePreferences();
   const [currentDate, setCurrentDate] = useState('');
   const [items, setItems] = useState(FAKTA_BERITA_PAYPAL);
   const [isShuffling, setIsShuffling] = useState(false);
@@ -62,14 +62,14 @@ function BeritaPage() {
   // Tanggal otomatis update harian mengikuti tanggal kalender nyata
   useEffect(() => {
     const today = new Date();
-    const formatted = today.toLocaleDateString('id-ID', {
+    const formatted = today.toLocaleDateString(language === 'en' ? 'en-GB' : 'id-ID', {
       weekday: 'long',
       day: 'numeric',
       month: 'long',
       year: 'numeric',
     });
     setCurrentDate(formatted);
-  }, []);
+  }, [language]);
 
   const handleShuffle = () => {
     setIsShuffling(true);
@@ -80,104 +80,33 @@ function BeritaPage() {
   };
 
   return (
-    <main className="site-width section" style={{ minHeight: '80vh' }}>
-      <PageHeading
-        eyebrow={tr('WARTA & REGULASI RESMI')}
-        title={tr('Warta & Edukasi Finansial PayPal')}
-        description={tr('Pembaruan terverifikasi seputar kebijakan sistem PayPal, kurs valuta asing, dan keamanan transaksi digital.')}
-      />
+    <main className="site-width section">
+      <PageHeading eyebrow="WARTA & REGULASI RESMI" title="Warta & Edukasi Finansial PayPal" description="Pembaruan terverifikasi seputar kebijakan sistem PayPal, kurs valuta asing, dan keamanan transaksi digital." />
 
-      {/* Bar Tanggal Real-Time Otomatis Hari Ini */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '12px',
-          padding: '16px 24px',
-          backgroundColor: 'var(--accent)',
-          borderRadius: '10px',
-          border: '1px solid var(--border)',
-          marginBottom: '32px',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 700 }}>
-          <Calendar size={18} className="text-primary" />
-          <span>Edisi Hari Ini: <span style={{ color: 'var(--primary)' }}>{currentDate || 'Memuat tanggal...'}</span></span>
-        </div>
-
+      <div className="panel news-bar">
+        <span><Calendar size={18} /> {tr('Edisi hari ini')}: <strong>{currentDate || '…'}</strong></span>
         <Button size="sm" variant="outline" onClick={handleShuffle} disabled={isShuffling}>
           <RefreshCw size={14} className={isShuffling ? 'animate-spin' : ''} /> {tr('Acak Urutan Warta')}
         </Button>
       </div>
 
-      {/* Grid Berita Faktual */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '22px' }}>
-        {items.map((b, idx) => {
+      <div className="article-grid">
+        {items.map((b) => {
           const Icon = b.ikon;
           return (
-            <article
-              key={idx}
-              style={{
-                backgroundColor: 'var(--card)',
-                borderRadius: '12px',
-                border: '1px solid var(--border)',
-                padding: '24px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '14px',
-                boxShadow: 'var(--shadow)',
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span
-                  style={{
-                    fontSize: '10px',
-                    fontWeight: 800,
-                    color: 'var(--primary)',
-                    backgroundColor: 'var(--accent)',
-                    padding: '4px 8px',
-                    borderRadius: '4px',
-                    letterSpacing: '0.5px',
-                  }}
-                >
-                  {b.kategori}
-                </span>
-                <Icon size={18} style={{ color: 'var(--muted-foreground)' }} />
-              </div>
-
-              <h3 style={{ fontSize: '16px', fontWeight: 800, lineHeight: 1.4, margin: 0 }}>
-                {b.judul}
-              </h3>
-
-              <p style={{ fontSize: '12px', color: 'var(--muted-foreground)', lineHeight: 1.85, margin: 0 }}>
-                {b.ringkasan}
-              </p>
-
-              <div
-                style={{
-                  marginTop: 'auto',
-                  paddingTop: '14px',
-                  borderTop: '1px solid var(--border)',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  fontSize: '11px',
-                }}
-              >
-                <span style={{ color: 'var(--muted-foreground)' }}>Referensi: {b.sumber}</span>
-                <a
-                  href="/blog"
-                  style={{ color: 'var(--primary)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}
-                >
-                  Baca Panduan <ArrowRight size={13} />
-                </a>
-              </div>
+            <article key={b.judul} className="article-card">
+              <span className="article-topic"><Icon size={13} /> {tr(b.kategori)}</span>
+              <h3>{tr(b.judul)}</h3>
+              <p>{tr(b.ringkasan)}</p>
+              <span className="article-meta">{tr('Referensi')}: {tr(b.sumber)}</span>
             </article>
           );
         })}
       </div>
+
+      <p className="news-more">
+        <Button asChild variant="outline"><Link to="/blog">{tr('Baca artikel lengkap di blog')} <ArrowRight /></Link></Button>
+      </p>
     </main>
   );
 }

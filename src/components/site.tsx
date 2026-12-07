@@ -14,6 +14,7 @@ export const benefits = [
 ];
 
 const NAV = [
+  { to: '/jasa-bayar', label: 'Jasa Bayar' },
   { to: '/lacak', label: 'Lacak Pesanan' },
   { to: '/ulasan', label: 'Ulasan' },
   { to: '/blog', label: 'Blog' },
@@ -128,6 +129,7 @@ export function SiteFooter() {
         <div>
           <h4>{tr('Layanan')}</h4>
           <Link to="/" hash="kalkulator">{tr('Top Up Saldo PayPal')}</Link>
+          <Link to="/jasa-bayar">{tr('Jasa Bayar Belanja')}</Link>
           <Link to="/lacak">{tr('Lacak Pesanan')}</Link>
           <Link to="/ulasan">{tr('Ulasan Pelanggan')}</Link>
           <Link to="/akun">{tr('Akun Saya')}</Link>

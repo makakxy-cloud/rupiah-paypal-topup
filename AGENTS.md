@@ -31,7 +31,7 @@ use the editor.
 ## Application rules
 - Keep public content in TanStack leaf routes with unique metadata; shared navigation and footer belong in the root layout so every page stays consistent.
 - Keep the top up rate, price calculation and contact destinations in the browser-safe PayPal utility (src/lib/paypal.ts) with tests, and read the rate from there in code, so a rate change is one verifiable edit.
-- Retired service pages stay as route files that permanently redirect to the home page, so old links and search results do not 404.
+- Services offered are top up and the pay-for-me page (/jasa-bayar), whose requests go to the admin by WhatsApp and are not stored. Retired service pages stay as route files that permanently redirect to the home page, so old links and search results do not 404.
 - Every article has its own page at /blog/$slug built from src/lib/articles.ts; topic labels for the imported blog articles are matched by position, so change both together. The sitemap route lists articles from the same module.
 - Orders, reviews, profiles and roles live in Lovable Cloud. Orders are created and tracked through the create_order and track_order database functions so guests never read the orders table; admin actions rely on has_role policies, never on client checks.
 - Admin accounts come from the admin_emails table through the signup trigger; never hard-code credentials.

@@ -21,3 +21,8 @@
 - [ ] SEO: halaman tersendiri untuk tiap artikel, artikel tambahan, peta situs otomatis.
 - [ ] Tampilan baru untuk seluruh halaman.
 - [ ] Menunggu pengguna: data pesanan lama dari database lama (email admin sudah diberikan; ulasan asli diunggah pemilik lewat panel admin).
+- [ ] Animasi berjalan di halaman depan (alur top up), dengan tombol jeda.
+- [ ] Halaman Jasa Bayar Belanja (admin membayarkan belanja di website luar negeri), form pesanan ke WhatsApp.
+- [x] Biaya Jasa Bayar Belanja: dikonfirmasi admin lewat WhatsApp, tidak ditampilkan di website (keputusan pengguna).
+- [ ] Beranda: tampilan berbeda dengan animasi baru menggantikan gambar lama.
+- [ ] Terjemahan Inggris–Indonesia lengkap di semua halaman dan artikel.
