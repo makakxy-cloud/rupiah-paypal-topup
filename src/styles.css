@@ -467,3 +467,18 @@ details p { padding-bottom: 20px; color: var(--muted-foreground); }
 .service-duo h3 { font-size: 26px; font-weight: 800; }
 .service-duo span { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
 @media (max-width: 720px) { .service-duo { grid-template-columns: minmax(0, 1fr); } .account-grid .steps-grid { grid-template-columns: 1fr; } }
+.convert-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+.calculator-flat { box-shadow: var(--shadow); border: 1px solid var(--border); }
+.rate-tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rate-tiers > div { padding: 10px 14px; border-radius: 14px; border: 1px solid var(--border); }
+.rate-tiers > div[data-active="true"] { border-color: var(--gold); background: var(--accent); }
+.rate-tiers dt { font-size: 13px; color: var(--muted-foreground); }
+.rate-tiers dd { font-family: var(--font-display); font-weight: 800; font-size: 19px; }
+.point-list { display: grid; gap: 18px; }
+.point-list li { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 16px; }
+.point-list .bento-icon { margin: 0; }
+.point-list h3 { font-size: 19px; font-weight: 800; }
+.point-list p { color: var(--muted-foreground); }
+.plain-steps { list-style: decimal; padding-left: 22px; display: grid; gap: 8px; }
+.convert-grid .subtle-note { margin-bottom: 18px; }
+@media (max-width: 1020px) { .convert-grid { grid-template-columns: minmax(0, 1fr); } }

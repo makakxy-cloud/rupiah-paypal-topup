@@ -15,6 +15,20 @@
       "when": 1796514488970,
       "tag": "0001_admin_email_allowlist",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796688227429,
+      "tag": "0002_convert_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796688398843,
+      "tag": "0003_editable_rates",
+      "breakpoints": true
     }
   ]
 }

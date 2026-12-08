@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BengkelRouteImport } from './routes/bengkel'
 import { Route as BeritaRouteImport } from './routes/berita'
+import { Route as ConvertRouteImport } from './routes/convert'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as JasaBayarRouteImport } from './routes/jasa-bayar'
 import { Route as LacakRouteImport } from './routes/lacak'
@@ -55,6 +56,11 @@ const BengkelRoute = BengkelRouteImport.update({
 const BeritaRoute = BeritaRouteImport.update({
   id: '/berita',
   path: '/berita',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConvertRoute = ConvertRouteImport.update({
+  id: '/convert',
+  path: '/convert',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqRoute = FaqRouteImport.update({
@@ -153,6 +159,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/bengkel': typeof BengkelRoute
   '/berita': typeof BeritaRoute
+  '/convert': typeof ConvertRoute
   '/faq': typeof FaqRoute
   '/jasa-bayar': typeof JasaBayarRoute
   '/lacak': typeof LacakRoute
@@ -177,6 +184,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/bengkel': typeof BengkelRoute
   '/berita': typeof BeritaRoute
+  '/convert': typeof ConvertRoute
   '/faq': typeof FaqRoute
   '/jasa-bayar': typeof JasaBayarRoute
   '/lacak': typeof LacakRoute
@@ -203,6 +211,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/bengkel': typeof BengkelRoute
   '/berita': typeof BeritaRoute
+  '/convert': typeof ConvertRoute
   '/faq': typeof FaqRoute
   '/jasa-bayar': typeof JasaBayarRoute
   '/lacak': typeof LacakRoute
@@ -229,6 +238,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/bengkel'
     | '/berita'
+    | '/convert'
     | '/faq'
     | '/jasa-bayar'
     | '/lacak'
@@ -253,6 +263,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/bengkel'
     | '/berita'
+    | '/convert'
     | '/faq'
     | '/jasa-bayar'
     | '/lacak'
@@ -278,6 +289,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/bengkel'
     | '/berita'
+    | '/convert'
     | '/faq'
     | '/jasa-bayar'
     | '/lacak'
@@ -304,6 +316,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   BengkelRoute: typeof BengkelRoute
   BeritaRoute: typeof BeritaRoute
+  ConvertRoute: typeof ConvertRoute
   FaqRoute: typeof FaqRoute
   JasaBayarRoute: typeof JasaBayarRoute
   LacakRoute: typeof LacakRoute
@@ -357,6 +370,13 @@ declare module '@tanstack/react-router' {
       path: '/berita'
       fullPath: '/berita'
       preLoaderRoute: typeof BeritaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/convert': {
+      id: '/convert'
+      path: '/convert'
+      fullPath: '/convert'
+      preLoaderRoute: typeof ConvertRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq': {
@@ -507,6 +527,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   BengkelRoute: BengkelRoute,
   BeritaRoute: BeritaRoute,
+  ConvertRoute: ConvertRoute,
   FaqRoute: FaqRoute,
   JasaBayarRoute: JasaBayarRoute,
   LacakRoute: LacakRoute,

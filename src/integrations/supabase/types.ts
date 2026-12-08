@@ -86,6 +86,31 @@ export type Database = {
         }
         Relationships: []
       }
+      settings: {
+        Row: {
+          convert_rate_large: number | null
+          convert_rate_small: number
+          id: boolean
+          topup_rate: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          convert_rate_large?: number | null
+          convert_rate_small: number
+          id?: boolean
+          topup_rate: number
+          updated_at?: string
+        }
+        Update: {
+          convert_rate_large?: number | null
+          convert_rate_small?: number
+          id?: boolean
+          topup_rate?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       transactions: {
         Row: {
           admin_note: string
@@ -94,8 +119,10 @@ export type Database = {
           customer_name: string
           id: string
           payment_method: string
+          payout_account: string
           paypal_email: string
           rate_idr: number
+          service: string
           status: string
           total_idr: number
           updated_at: string
@@ -110,8 +137,10 @@ export type Database = {
           customer_name: string
           id: string
           payment_method: string
+          payout_account?: string
           paypal_email: string
           rate_idr: number
+          service?: string
           status?: string
           total_idr: number
           updated_at?: string
@@ -125,8 +154,10 @@ export type Database = {
           customer_name?: string
           id?: string
           payment_method?: string
+          payout_account?: string
           paypal_email?: string
           rate_idr?: number
+          service?: string
           status?: string
           total_idr?: number
           updated_at?: string
@@ -159,6 +190,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_convert_order: {
+        Args: {
+          p_amount_usd: number
+          p_name: string
+          p_payout_account: string
+          p_payout_method: string
+          p_paypal_email: string
+          p_rate_idr: number
+          p_whatsapp: string
+        }
+        Returns: string
+      }
       create_order: {
         Args: {
           p_amount_usd: number
@@ -193,6 +236,7 @@ export type Database = {
           id: string
           payment_method: string
           paypal_email_masked: string
+          service: string
           status: string
           total_idr: number
           updated_at: string

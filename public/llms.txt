@@ -1,0 +1,15 @@
+# Done Cogel
+
+> Jasa PayPal di Indonesia sejak 2018: top up saldo PayPal, convert PayPal ke Rupiah, dan jasa bayar belanja di website luar negeri. Layanan independen, tidak berafiliasi dengan PayPal.
+
+## Layanan
+- [Top up saldo PayPal](https://jasatoppay-com.lovable.app/): pelanggan membayar Rupiah lewat bank atau e-wallet, saldo USD dikirim ke email PayPal pelanggan. Rate Rp 18.500 per USD.
+- [Convert PayPal ke Rupiah](https://jasatoppay-com.lovable.app/convert): pelanggan mengirim saldo PayPal, Rupiah ditransfer ke rekening bank atau e-wallet. Rate tampil di kalkulator.
+- [Jasa bayar belanja](https://jasatoppay-com.lovable.app/jasa-bayar): admin membayarkan belanja pelanggan di website luar negeri. Biaya dikonfirmasi admin.
+
+## Informasi
+- [Lacak pesanan](https://jasatoppay-com.lovable.app/lacak): status pesanan dengan ID transaksi.
+- [Blog](https://jasatoppay-com.lovable.app/blog): artikel top up, convert, dan keamanan akun PayPal.
+- [Panduan](https://jasatoppay-com.lovable.app/panduan)
+- [FAQ](https://jasatoppay-com.lovable.app/faq)
+- [Kontak](https://jasatoppay-com.lovable.app/lokasi): WhatsApp 088274325328, Telegram @paypaldonecogel.

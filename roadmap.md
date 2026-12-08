@@ -26,3 +26,8 @@
 - [x] Biaya Jasa Bayar Belanja: dikonfirmasi admin lewat WhatsApp, tidak ditampilkan di website (keputusan pengguna).
 - [ ] Beranda: tampilan berbeda dengan animasi baru menggantikan gambar lama.
 - [ ] Terjemahan Inggris–Indonesia lengkap di semua halaman dan artikel.
+- [ ] Layanan convert PayPal ke Rupiah: kalkulator, pesanan tersimpan dan bisa dilacak, tampil di panel admin.
+- [ ] 5 artikel blog tentang convert PayPal (Indonesia + Inggris).
+- [ ] SEO: alamat situs disamakan dengan alamat terbit, peta situs, data terstruktur, file untuk mesin AI.
+- [x] Rate convert dijawab pengguna: < $100 Rp 14.000; mulai $100 dikonfirmasi admin; admin bisa mengubah rate.
+- [ ] Rate tersimpan di database dan bisa diubah admin di panel; convert < $100 Rp 14.000, mulai $100 dikonfirmasi admin (atau rate yang diisi admin).
