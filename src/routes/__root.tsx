@@ -84,28 +84,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
-        title: "TransferCepat — Jasa Top Up Saldo PayPal Rate Rp 18.500",
+        title: "JasaTopPay — Jasa Top Up Saldo PayPal, Convert & Jasa Bayar",
       },
       {
         name: "description",
         content:
-          "Jasa top up saldo PayPal dengan rate Rp 18.500 per USD. Bayar lewat bank lokal atau e-wallet, saldo masuk ke PayPal Anda dalam 5–15 menit. Terpercaya sejak 2018.",
+          "Jasa top up saldo PayPal rate Rp 18.500/USD, jasa convert PayPal ke Rupiah, dan jasa bayar belanja website luar negeri. Bayar via BCA, Mandiri, BRI, DANA, OVO, GoPay. Proses 5–15 menit sejak 2018.",
       },
       {
         name: "keywords",
         content:
-          "top up paypal, jasa top up paypal, top up saldo paypal, isi saldo paypal, beli saldo paypal, jasa isi saldo paypal, top up paypal via dana, top up paypal via bca, rate top up paypal, transfercepat, done cogel",
+          "jasa top up saldo paypal, top up paypal, isi saldo paypal, jasa bayar, jasa bayar belanja luar negeri, jasa convert paypal, convert paypal ke rupiah, top up paypal via dana, top up paypal via bca, jasatoppay, done cogel",
       },
-      { name: "author", content: "TransferCepat by Done Cogel" },
-      { property: "og:site_name", content: "TransferCepat" },
+      { name: "author", content: "JasaTopPay (Done Cogel)" },
+      { property: "og:site_name", content: "JasaTopPay — Done Cogel" },
       {
         property: "og:title",
-        content: "TransferCepat — Jasa Top Up Saldo PayPal",
+        content: "JasaTopPay — Jasa Top Up Saldo PayPal, Convert & Jasa Bayar",
       },
       {
         property: "og:description",
         content:
-          "Top up saldo PayPal dengan rate Rp 18.500 per USD. Bayar pakai bank lokal atau e-wallet, terpercaya sejak 2018.",
+          "Jasa top up saldo PayPal, convert PayPal ke Rupiah, dan jasa bayar website luar negeri lewat bank lokal & e-wallet. Terpercaya sejak 2018.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -128,22 +128,68 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
-  // Schema.org Structured Data Resmi untuk Mesin Pencari Google
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "FinancialService",
-    "name": "TransferCepat",
-    "alternateName": "Done Cogel",
+    "name": "JasaTopPay",
+    "alternateName": ["Done Cogel", "TransferCepat"],
     "url": "https://jasatoppay.com",
     "logo": "https://jasatoppay.com/favicon.svg",
     "sameAs": ["https://t.me/paypaldonecogel"],
     "description":
-      "Jasa top up saldo PayPal di Indonesia dengan rate Rp 18.500 per USD. Pembayaran lewat bank lokal dan dompet digital.",
+      "Jasa top up saldo PayPal, jasa convert PayPal ke Rupiah, dan jasa bayar belanja luar negeri di Indonesia sejak 2018 melalui bank lokal dan e-wallet.",
     "telephone": "+6288274325328",
-    "openingHours": "Mo-Su 00:00-24:00",
+    "email": "support@donecogel.com",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "08:00",
+        "closes": "22:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Sunday",
+        "opens": "10:00",
+        "closes": "20:00",
+      },
+    ],
     "priceRange": "$$",
-    "areaServed": "ID",
-    "paymentAccepted": "Bank Transfer, DANA, GoPay, OVO, ShopeePay",
+    "areaServed": { "@type": "Country", "name": "Indonesia" },
+    "paymentAccepted": "Bank Transfer, BCA, Mandiri, BNI, BRI, DANA, GoPay, OVO, ShopeePay",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Layanan Jasa PayPal JasaTopPay",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Jasa Top Up Saldo PayPal",
+            "url": "https://jasatoppay.com/",
+            "description": "Pengisian saldo PayPal dengan pembayaran Rupiah lewat bank lokal dan e-wallet, proses 5–15 menit.",
+          },
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Jasa Convert PayPal ke Rupiah",
+            "url": "https://jasatoppay.com/convert",
+            "description": "Pencairan saldo PayPal ke rekening bank lokal dan e-wallet Indonesia.",
+          },
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Jasa Bayar Belanja Website Luar Negeri",
+            "url": "https://jasatoppay.com/jasa-bayar",
+            "description": "Pembayaran belanja eBay, Amazon, langganan aplikasi, kursus online, dan invoice luar negeri.",
+          },
+        },
+      ],
+    },
   };
 
   return (
