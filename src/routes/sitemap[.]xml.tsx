@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { articles } from '@/lib/articles';
 import { SITE_URL } from '@/lib/metadata';
 
-const PAGES = ['/', '/jasa-bayar', '/blog', '/panduan', '/tutorial', '/faq', '/berita', '/ulasan', '/lacak', '/tentang', '/lokasi', '/lapor'];
+const PAGES = ['/', '/convert', '/jasa-bayar', '/blog', '/panduan', '/tutorial', '/faq', '/berita', '/ulasan', '/lacak', '/tentang', '/lokasi', '/lapor'];
 
 // Lists every public page and article so search engines can find them all.
 export const Route = createFileRoute('/sitemap.xml')({

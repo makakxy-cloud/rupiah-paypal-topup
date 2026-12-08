@@ -30,4 +30,5 @@
 - [ ] 5 artikel blog tentang convert PayPal (Indonesia + Inggris).
 - [ ] SEO: alamat situs disamakan dengan alamat terbit, peta situs, data terstruktur, file untuk mesin AI.
 - [x] Rate convert dijawab pengguna: < $100 Rp 14.000; mulai $100 dikonfirmasi admin; admin bisa mengubah rate.
-- [ ] Rate tersimpan di database dan bisa diubah admin di panel; convert < $100 Rp 14.000, mulai $100 dikonfirmasi admin (atau rate yang diisi admin).
+- [ ] Rate bisa diubah admin: tabel rate sudah ada di database, tetapi form di panel admin dan pembacaan rate di halaman belum dibuat (website masih memakai angka tetap 18.500 dan 14.000).
+- [ ] Belum selesai (kredit habis): 5 artikel convert, terjemahan Inggris halaman convert dan warta, label layanan convert di akun/panel admin, admin mengisi rate pesanan convert >= $100, pengecekan di browser.

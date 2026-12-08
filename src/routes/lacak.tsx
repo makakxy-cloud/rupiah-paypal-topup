@@ -77,7 +77,7 @@ function LacakPage() {
           </div>
           <dl className="admin-facts">
             <div><dt>{tr('Nominal top up')}</dt><dd>${Number(data.amount_usd)} USD</dd></div>
-            <div><dt>{tr('Total bayar')}</dt><dd>{rupiah(Number(data.total_idr))}</dd></div>
+            <div><dt>{tr('Total bayar')}</dt><dd>{Number(data.total_idr) > 0 ? rupiah(Number(data.total_idr)) : tr('Dikonfirmasi admin')}</dd></div>
             <div><dt>{tr('Bayar melalui')}</dt><dd>{data.payment_method}</dd></div>
             <div><dt>{tr('Email PayPal tujuan')}</dt><dd>{data.paypal_email_masked}</dd></div>
             <div><dt>{tr('Dibuat')}</dt><dd>{formatDate(data.created_at)}</dd></div>

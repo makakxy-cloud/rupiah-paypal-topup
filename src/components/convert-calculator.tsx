@@ -12,7 +12,7 @@ import { CONVERT_RATE_LARGE, CONVERT_RATE_SMALL, CONVERT_SERVICE, CONVERT_THRESH
 const METHODS = ['DANA', 'OVO', 'GoPay', 'ShopeePay', 'BCA', 'Mandiri', 'BNI', 'BRI', 'Bank lainnya'];
 const QUICK_AMOUNTS = [25, 50, 100, 250, 500];
 
-type Placed = { id: string; usd: number; rate: number; total: number; method: string; account: string; email: string };
+type Placed = { id: string; usd: number; rate: number | null; total: number | null; method: string; account: string; email: string };
 
 export function ConvertCalculator() {
   const { tr } = usePreferences();
@@ -42,7 +42,7 @@ export function ConvertCalculator() {
     e.preventDefault();
     setBusy(true); setError('');
     const { data, error: err } = await supabase.rpc('create_convert_order', {
-      p_name: name, p_whatsapp: whatsapp, p_paypal_email: email, p_payout_method: method, p_payout_account: account, p_amount_usd: usd, p_rate_idr: rate,
+      p_name: name, p_whatsapp: whatsapp, p_paypal_email: email, p_payout_method: method, p_payout_account: account, p_amount_usd: usd, p_rate_idr: rate ?? 0,
     });
     setBusy(false);
     if (err || !data) { setError(tr('Pesanan tidak tersimpan. Periksa isian Anda lalu coba lagi.')); return; }
@@ -51,7 +51,7 @@ export function ConvertCalculator() {
   };
 
   const message = placed
-    ? `Halo Admin Done Cogel, saya ingin konfirmasi pesanan.\nID Transaksi: ${placed.id}\nLayanan: ${CONVERT_SERVICE}\nNominal: $${placed.usd} USD\nRate: ${rupiah(placed.rate)} per USD\nSaya menerima: ${rupiah(placed.total)}\nCairkan ke: ${placed.method} ${placed.account}\nEmail PayPal pengirim: ${placed.email}\nMohon info alamat PayPal tujuan, terima kasih.`
+    ? `Halo Admin Done Cogel, saya ingin konfirmasi pesanan.\nID Transaksi: ${placed.id}\nLayanan: ${CONVERT_SERVICE}\nNominal: $${placed.usd} USD\nRate: ${placed.rate === null ? 'mohon dikonfirmasi' : `${rupiah(placed.rate)} per USD`}\nSaya menerima: ${placed.total === null ? 'mohon dikonfirmasi' : rupiah(placed.total)}\nCairkan ke: ${placed.method} ${placed.account}\nEmail PayPal pengirim: ${placed.email}\nMohon info alamat PayPal tujuan, terima kasih.`
     : '';
 
   return (
@@ -59,11 +59,11 @@ export function ConvertCalculator() {
       <form className="calculator calculator-flat" id="kalkulator-convert" onSubmit={submit}>
         <div className="calc-title">
           <h2>{tr('Kalkulator Convert')}</h2>
-          <span className="rate-pill">1 USD = {rupiah(rate)}</span>
+          <span className="rate-pill">{rate === null ? tr('Dikonfirmasi admin') : `1 USD = ${rupiah(rate)}`}</span>
         </div>
         <dl className="rate-tiers">
           <div data-active={usd < CONVERT_THRESHOLD_USD}><dt>{tr('Di bawah')} ${CONVERT_THRESHOLD_USD}</dt><dd>{rupiah(CONVERT_RATE_SMALL)}</dd></div>
-          <div data-active={usd >= CONVERT_THRESHOLD_USD}><dt>{tr('Mulai')} ${CONVERT_THRESHOLD_USD}</dt><dd>{rupiah(CONVERT_RATE_LARGE)}</dd></div>
+          <div data-active={usd >= CONVERT_THRESHOLD_USD}><dt>{tr('Mulai')} ${CONVERT_THRESHOLD_USD}</dt><dd>{CONVERT_RATE_LARGE === null ? tr('Dikonfirmasi admin') : rupiah(CONVERT_RATE_LARGE)}</dd></div>
         </dl>
 
         <label className="field" htmlFor="convert-usd"><span>{tr('Saldo PayPal yang di-convert')}</span></label>
@@ -95,7 +95,7 @@ export function ConvertCalculator() {
 
         <div className="calc-result">
           <span>{tr('Rupiah yang Anda terima')}</span>
-          <output aria-live="polite">{rupiah(total)}</output>
+          <output aria-live="polite">{total === null ? tr('Dikonfirmasi admin') : rupiah(total)}</output>
         </div>
 
         {error && <p className="form-error" role="alert">{error}</p>}
@@ -117,7 +117,7 @@ export function ConvertCalculator() {
               <div><dt>{tr('Layanan')}</dt><dd>{tr(CONVERT_SERVICE)}</dd></div>
               <div><dt>{tr('Nominal')}</dt><dd>${placed.usd} USD</dd></div>
               <div><dt>{tr('Cairkan ke')}</dt><dd>{placed.method} {placed.account}</dd></div>
-              <div><dt>{tr('Anda menerima')}</dt><dd>{rupiah(placed.total)}</dd></div>
+              <div><dt>{tr('Anda menerima')}</dt><dd>{placed.total === null ? tr('Dikonfirmasi admin') : rupiah(placed.total)}</dd></div>
             </dl>
             <Button asChild className="order-button" size="lg">
               <a href={whatsappUrl(message)} target="_blank" rel="noopener noreferrer"><MessageCircle />{tr('Kirim pesanan ke WhatsApp')} <ArrowRight /></a>

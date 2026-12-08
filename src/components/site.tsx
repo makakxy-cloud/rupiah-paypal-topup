@@ -14,6 +14,7 @@ export const benefits = [
 ];
 
 const NAV = [
+  { to: '/convert', label: 'Convert' },
   { to: '/jasa-bayar', label: 'Jasa Bayar' },
   { to: '/lacak', label: 'Lacak Pesanan' },
   { to: '/ulasan', label: 'Ulasan' },

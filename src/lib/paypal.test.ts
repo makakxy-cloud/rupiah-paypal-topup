@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { TOPUP_RATE, topupTotal, TELEGRAM_URL, whatsappUrl } from './paypal';
+import { TOPUP_RATE, topupTotal, TELEGRAM_URL, whatsappUrl, convertRate, convertTotal } from './paypal';
+
+describe('Convert payout', () => {
+  it('pays Rp 14.000 per USD below $100', () => { expect(convertRate(99)).toBe(14000); expect(convertTotal(50)).toBe(700000); });
+  it('has no fixed rate from $100: the admin confirms it', () => { expect(convertRate(100)).toBeNull(); expect(convertTotal(100)).toBeNull(); });
+});
 
 describe('Top up price', () => {
   it('charges Rp 18.500 per USD', () => expect(TOPUP_RATE).toBe(18500));

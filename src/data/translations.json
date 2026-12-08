@@ -467,5 +467,20 @@
   "KEBIJAKAN AKUN": "ACCOUNT POLICY",
   "SALDO PAYPAL": "PAYPAL BALANCE",
   "KEAMANAN SIBER": "CYBER SECURITY",
-  "TRANSAKSI GLOBAL": "GLOBAL TRANSACTIONS"
+  "TRANSAKSI GLOBAL": "GLOBAL TRANSACTIONS",
+  "Dikonfirmasi admin": "Confirmed by the admin",
+  "Convert": "Convert",
+  "Convert PayPal ke Rupiah": "Convert PayPal to Rupiah",
+  "Kalkulator Convert": "Convert calculator",
+  "Di bawah": "Below",
+  "Mulai": "From",
+  "Saldo PayPal yang di-convert": "PayPal balance to convert",
+  "Cairkan ke": "Pay out to",
+  "Nomor rekening / e-wallet": "Bank account / e-wallet number",
+  "Email PayPal pengirim": "Sender's PayPal email",
+  "Rupiah yang Anda terima": "Rupiah you receive",
+  "Buat pesanan convert": "Place convert order",
+  "Anda menerima": "You receive",
+  "Cara convert": "How to convert",
+  "CONVERT PAYPAL": "CONVERT PAYPAL"
 }
