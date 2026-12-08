@@ -8,28 +8,29 @@ import { Button } from '@/components/ui/button';
 import { BenefitsSection, TelegramSection } from '@/components/site';
 import { Calculator } from '@/components/calculator';
 import { TopupFlow } from '@/components/topup-flow';
-import { TELEGRAM_URL, TOPUP_RATE, rupiah } from '@/lib/paypal';
+import { TELEGRAM_URL, rupiah } from '@/lib/paypal';
+import { useRates } from '@/lib/rates';
 import content from '@/data/source-content.json';
 
 export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
-      { title: 'Jasa Top Up Saldo PayPal Rate Rp 18.500 — TransferCepat' },
+      { title: 'Jasa Top Up Saldo PayPal, Convert & Jasa Bayar — JasaTopPay' },
       {
         name: 'description',
         content:
-          'Jasa top up saldo PayPal dengan rate Rp 18.500 per USD. Bayar lewat BCA, Mandiri, BRI, DANA, OVO, atau GoPay, saldo masuk ke PayPal Anda dalam 5–15 menit.',
+          'Jasa top up saldo PayPal rate Rp 18.500 per USD, jasa convert PayPal ke Rupiah, dan jasa bayar belanja luar negeri. Bayar lewat BCA, Mandiri, BRI, DANA, OVO, atau GoPay dalam 5–15 menit.',
       },
       {
         name: 'keywords',
         content:
-          'top up paypal, jasa top up paypal, top up saldo paypal, isi saldo paypal, beli saldo paypal, jasa isi saldo paypal, top up paypal via dana, top up paypal via bca, top up paypal murah, rate top up paypal, cara top up paypal, transfercepat, done cogel',
+          'jasa top up saldo paypal, top up paypal, isi saldo paypal, beli saldo paypal, jasa bayar, jasa bayar belanja, jasa convert paypal, convert paypal ke rupiah, top up paypal via dana, top up paypal via bca, jasatoppay, done cogel',
       },
-      { property: 'og:title', content: 'TransferCepat — Jasa Top Up Saldo PayPal Rate Rp 18.500' },
+      { property: 'og:title', content: 'Jasa Top Up Saldo PayPal, Convert & Jasa Bayar — JasaTopPay' },
       {
         property: 'og:description',
         content:
-          'Top up saldo PayPal dengan rate Rp 18.500 per USD. Bayar pakai bank lokal atau e-wallet, proses cepat dan aman.',
+          'Top up saldo PayPal rate Rp 18.500/USD, convert PayPal ke Rupiah, dan jasa bayar belanja website luar negeri lewat bank lokal & e-wallet.',
       },
       { property: 'og:type', content: 'website' },
       { property: 'og:url', content: 'https://jasatoppay.com' },
@@ -40,8 +41,24 @@ export const Route = createFileRoute('/')({
       {
         type: 'application/ld+json',
         children: JSON.stringify({
-          '@context': 'https://schema.org', '@type': 'WebSite', name: 'TransferCepat', alternateName: 'Done Cogel',
-          url: `${SITE_URL}/`, inLanguage: 'id',
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'JasaTopPay',
+          alternateName: ['Done Cogel', 'TransferCepat'],
+          url: `${SITE_URL}/`,
+          inLanguage: 'id',
+        }),
+      },
+      {
+        type: 'application/ld+json',
+        children: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: content.faqItems.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
         }),
       },
     ],
@@ -51,6 +68,7 @@ export const Route = createFileRoute('/')({
 
 function Home() {
   const { tr } = usePreferences();
+  const rates = useRates();
 
   return (
     <>
@@ -61,7 +79,7 @@ function Home() {
             <h1>{tr("Top up saldo PayPal.")} <em>{tr("Cepat. Mudah.")} {tr("Terpercaya.")}</em></h1>
             <p>{tr("Isi saldo PayPal Anda dengan rate Rp 18.500 per USD. Bayar pakai transfer bank atau e-wallet lokal, saldo dikirim langsung ke email PayPal Anda. Melayani sejak 2018.")}</p>
             <dl className="hero-stats">
-              <div><dt>{tr("Rate top up")}</dt><dd>{rupiah(TOPUP_RATE)}<small>/ USD</small></dd></div>
+              <div><dt>{tr("Rate top up")}</dt><dd>{rupiah(rates.topup_rate)}<small>/ USD</small></dd></div>
               <div><dt>{tr("Proses")}</dt><dd>5–15<small>{tr("menit")}</small></dd></div>
               <div><dt>{tr("Melayani sejak")}</dt><dd>2018</dd></div>
             </dl>
@@ -87,14 +105,19 @@ function Home() {
       <section className="section site-width" aria-labelledby="services-title">
         <div className="section-heading">
           <span className="eyebrow">{tr("LAYANAN KAMI")}</span>
-          <h2 id="services-title">{tr("Dua cara kami membantu Anda.")}</h2>
+          <h2 id="services-title">{tr("Tiga layanan untuk kebutuhan PayPal Anda.")}</h2>
         </div>
         <div className="service-duo">
           <a href="#kalkulator">
             <h3>{tr("Top Up Saldo PayPal")}</h3>
-            <p>{tr("Saldo dikirim ke akun PayPal Anda dengan rate Rp 18.500 per USD.")}</p>
+            <p>{tr("Saldo dikirim ke akun PayPal Anda dengan rate")} {rupiah(rates.topup_rate)} {tr("per USD.")}</p>
             <span>{tr("Top Up PayPal Sekarang")} <ArrowRight size={16} /></span>
           </a>
+          <Link to="/convert">
+            <h3>{tr("Convert PayPal ke Rupiah")}</h3>
+            <p>{tr("Cairkan saldo PayPal Anda ke rekening bank lokal atau e-wallet Indonesia dalam 5–15 menit.")}</p>
+            <span>{tr("Convert PayPal Sekarang")} <ArrowRight size={16} /></span>
+          </Link>
           <Link to="/jasa-bayar">
             <h3>{tr("Jasa Bayar Belanja")}</h3>
             <p>{tr("Admin membayarkan belanja Anda di website luar negeri. Cukup kirim tautannya.")}</p>
