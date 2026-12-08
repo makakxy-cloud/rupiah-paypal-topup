@@ -1,15 +1,16 @@
-# Done Cogel
+# JasaTopPay (Done Cogel)
 
-> Jasa PayPal di Indonesia sejak 2018: top up saldo PayPal, convert PayPal ke Rupiah, dan jasa bayar belanja di website luar negeri. Layanan independen, tidak berafiliasi dengan PayPal.
+> Layanan jasa PayPal terpercaya di Indonesia sejak 2018: Jasa Top Up Saldo PayPal, Jasa Convert PayPal ke Rupiah, dan Jasa Bayar Belanja di website luar negeri. Layanan independen, tidak berafiliasi dengan PayPal.
 
-## Layanan
-- [Top up saldo PayPal](https://jasatoppay.com/): pelanggan membayar Rupiah lewat bank atau e-wallet, saldo USD dikirim ke email PayPal pelanggan. Rate Rp 18.500 per USD.
-- [Convert PayPal ke Rupiah](https://jasatoppay.com/convert): pelanggan mengirim saldo PayPal, Rupiah ditransfer ke rekening bank atau e-wallet. Rate tampil di kalkulator.
-- [Jasa bayar belanja](https://jasatoppay.com/jasa-bayar): admin membayarkan belanja pelanggan di website luar negeri. Biaya dikonfirmasi admin.
+## Layanan Utama
+- [Jasa Top Up Saldo PayPal](https://jasatoppay.com/): isi saldo PayPal dengan pembayaran Rupiah lewat BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay, dan ShopeePay. Rate mulai Rp 18.500 per USD, proses 5–15 menit setelah pembayaran tervalidasi.
+- [Jasa Convert PayPal ke Rupiah](https://jasatoppay.com/convert): cairkan saldo PayPal ke rekening bank lokal atau e-wallet (BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay, ShopeePay). Rate di bawah $100 adalah Rp 14.000 per USD; nominal mulai $100 dikonfirmasi admin via WhatsApp.
+- [Jasa Bayar Belanja Website Luar Negeri](https://jasatoppay.com/jasa-bayar): layanan checkout/pembayaran belanja di eBay, Amazon, Etsy, langganan aplikasi (Zoom, Canva, Netflix, hosting), kursus online, game/Steam, dan invoice freelance.
 
-## Informasi
-- [Lacak pesanan](https://jasatoppay.com/lacak): status pesanan dengan ID transaksi.
-- [Blog](https://jasatoppay.com/blog): artikel top up, convert, dan keamanan akun PayPal.
-- [Panduan](https://jasatoppay.com/panduan)
-- [FAQ](https://jasatoppay.com/faq)
-- [Kontak](https://jasatoppay.com/lokasi): WhatsApp 088274325328, Telegram @paypaldonecogel.
+## Halaman Informasi & Pelacakan
+- [Lacak Pesanan](https://jasatoppay.com/lacak): cek status pesanan Top Up & Convert dengan ID transaksi.
+- [Ulasan Pelanggan](https://jasatoppay.com/ulasan): ulasan asli pelanggan terverifikasi.
+- [Blog Edukasi PayPal](https://jasatoppay.com/blog): artikel cara top up, convert saldo PayPal, jasa bayar, dan keamanan akun.
+- [Panduan Lengkap](https://jasatoppay.com/panduan)
+- [FAQ & Ketentuan Layanan](https://jasatoppay.com/faq)
+- [Kontak Resmi](https://jasatoppay.com/lokasi): WhatsApp +6288274325328, Telegram @paypaldonecogel, Email support@donecogel.com. Jam layanan Senin–Sabtu 08.00–22.00 WIB, Minggu/Hari Libur 10.00–20.00 WIB.
