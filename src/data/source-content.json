@@ -125,20 +125,28 @@
       "a": "Rate top up saldo PayPal adalah Rp 18.500 per 1 USD dan berlaku untuk semua nominal. Contoh: top up $10 berarti Rp 185.000. Rate dapat berubah, jadi konfirmasikan rate terbaru kepada admin sebelum membayar."
     },
     {
-      "q": "Berapa lama proses top up?",
-      "a": "Standar proses top up adalah 5 hingga 15 menit setelah pembayaran Anda kami terima dan divalidasi. Durasi ini juga bergantung pada jam operasional dan kondisi jaringan bank atau e-wallet. Jika ada kendala, admin menginformasikan status pesanan Anda via WhatsApp."
+      "q": "Berapa rate convert PayPal ke Rupiah?",
+      "a": "Untuk nominal di bawah $100, rate convert adalah Rp 14.000 per USD. Untuk nominal mulai $100 ke atas, rate dikonfirmasi langsung oleh admin via WhatsApp agar Anda mendapat penawaran terbaru."
     },
     {
-      "q": "Metode pembayaran apa saja yang tersedia?",
-      "a": "Anda dapat membayar top up lewat BCA, Mandiri, BNI, BRI, dan bank lainnya, atau lewat e-wallet DANA, OVO, GoPay, dan ShopeePay. Tujuan pembayaran dikonfirmasi oleh admin saat Anda memesan."
+      "q": "Bagaimana cara menggunakan Jasa Bayar belanja luar negeri?",
+      "a": "Buka halaman Jasa Bayar, isi tautan produk atau halaman pembayaran dan total tagihannya, lalu kirim ke admin lewat WhatsApp. Admin mengonfirmasi total biaya dalam Rupiah dan membayarkan pesanan setelah pembayaran Anda diterima."
     },
     {
-      "q": "Apa yang perlu disiapkan untuk top up?",
-      "a": "Cukup alamat email akun PayPal Anda yang aktif dan metode pembayaran Rupiah. Kami tidak pernah meminta kata sandi atau kode OTP PayPal Anda."
+      "q": "Berapa lama proses top up dan convert?",
+      "a": "Standar proses top up maupun convert adalah 5 hingga 15 menit setelah pembayaran atau saldo kami terima dan divalidasi. Durasi ini juga bergantung pada jam operasional dan kondisi jaringan bank atau e-wallet."
     },
     {
-      "q": "Apakah top up di sini aman?",
-      "a": "Kami menggunakan akun PayPal yang sudah terverifikasi penuh untuk mengirim saldo, dan saldo berasal dari sumber yang legal. Setiap pesanan memiliki ID transaksi yang dapat Anda lacak hingga saldo masuk."
+      "q": "Metode pembayaran dan pencairan apa saja yang tersedia?",
+      "a": "Anda dapat membayar atau menerima pencairan lewat BCA, Mandiri, BNI, BRI, dan bank lainnya, atau lewat e-wallet DANA, OVO, GoPay, dan ShopeePay."
+    },
+    {
+      "q": "Apa yang perlu disiapkan untuk top up atau convert?",
+      "a": "Cukup alamat email akun PayPal Anda yang aktif dan rekening bank atau e-wallet Rupiah. Kami tidak pernah meminta kata sandi atau kode OTP PayPal Anda."
+    },
+    {
+      "q": "Apakah transaksi di sini aman?",
+      "a": "Kami menggunakan akun PayPal yang sudah terverifikasi penuh dengan sumber saldo yang legal. Setiap pesanan memiliki ID transaksi yang dapat Anda lacak di halaman Lacak Pesanan."
     }
   ],
   "tutorials": [
