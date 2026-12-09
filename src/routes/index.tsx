@@ -66,6 +66,15 @@ export const Route = createFileRoute('/')({
   component: Home,
 });
 
+const ABOUT_SERVICE = [
+  { q: "Apa itu jasa PayPal ini?", a: "JasaTopPay (Done Cogel) adalah perantara untuk pengguna PayPal di Indonesia. Anda membayar atau menerima Rupiah lewat bank dan e-wallet lokal, sedangkan saldo PayPal dalam USD kami kirim atau kami terima sesuai pesanan Anda." },
+  { q: "Untuk siapa layanan ini?", a: "Untuk Anda yang perlu saldo PayPal tetapi tidak punya kartu kredit, freelancer dan penjual yang dibayar klien luar negeri lewat PayPal, serta pembeli yang ingin berbelanja di website luar negeri." },
+  { q: "Apa saja yang bisa dibantu?", a: "Top up mengisi saldo PayPal Anda. Convert mengubah saldo PayPal menjadi Rupiah di rekening atau e-wallet. Jasa Bayar Belanja berarti admin membayarkan belanja Anda di website luar negeri." },
+  { q: "Bagaimana transaksinya berjalan?", a: "Anda menghitung total di kalkulator, membuat pesanan, lalu mengonfirmasi ke admin lewat WhatsApp. Setiap pesanan mendapat ID transaksi sehingga statusnya bisa dipantau di halaman Lacak Pesanan." },
+  { q: "Apa yang tidak pernah kami minta?", a: "Kami tidak pernah meminta kata sandi, kode OTP, atau akses masuk ke akun PayPal Anda. Yang dibutuhkan hanya email PayPal tujuan dan data pembayaran Anda." },
+  { q: "Apakah ini layanan resmi PayPal?", a: "Bukan. Ini layanan independen yang tidak terafiliasi, tidak disponsori, dan tidak didukung oleh PayPal. PayPal adalah merek dagang milik PayPal, Inc." },
+];
+
 function Home() {
   const { tr } = usePreferences();
   const rates = useRates();
@@ -73,15 +82,19 @@ function Home() {
   return (
     <>
       <section className="hero">
+        <div className="hero-motion" aria-hidden="true">
+          <span className="hero-beam" />
+          {['$', 'Rp', '$', 'Rp', '$', 'Rp', '$'].map((c, i) => <span key={i} className={`hero-coin hero-coin-${i}`}>{c}</span>)}
+        </div>
         <div className="site-width hero-grid">
           <div className="hero-copy">
             <span className="hero-badge"><ShieldCheck size={14} />{tr("JASA TOP UP SALDO PAYPAL TERPERCAYA")}</span>
             <h1>{tr("Top up saldo PayPal.")} <em>{tr("Cepat. Mudah.")} {tr("Terpercaya.")}</em></h1>
-            <p>{tr("Isi saldo PayPal Anda dengan rate Rp 18.500 per USD. Bayar pakai transfer bank atau e-wallet lokal, saldo dikirim langsung ke email PayPal Anda. Melayani sejak 2018.")}</p>
+            <p>{tr("Isi saldo PayPal Anda dengan rate Rp 18.500 per USD. Bayar pakai transfer bank atau e-wallet lokal, saldo dikirim langsung ke email PayPal Anda.")}</p>
             <dl className="hero-stats">
               <div><dt>{tr("Rate top up")}</dt><dd>{rupiah(rates.topup_rate)}<small>/ USD</small></dd></div>
               <div><dt>{tr("Proses")}</dt><dd>5–15<small>{tr("menit")}</small></dd></div>
-              <div><dt>{tr("Melayani sejak")}</dt><dd>2018</dd></div>
+              <div><dt>{tr("Metode bayar")}</dt><dd>8<small>{tr("bank & e-wallet")}</small></dd></div>
             </dl>
             <div className="hero-actions">
               <Button asChild size="lg" variant="outline">
@@ -123,6 +136,23 @@ function Home() {
             <p>{tr("Admin membayarkan belanja Anda di website luar negeri. Cukup kirim tautannya.")}</p>
             <span>{tr("Lihat Jasa Bayar")} <ArrowRight size={16} /></span>
           </Link>
+        </div>
+      </section>
+
+      <section className="section site-width" aria-labelledby="about-service-title">
+        <div className="section-heading">
+          <span className="eyebrow">{tr("TENTANG LAYANAN")}</span>
+          <h2 id="about-service-title">{tr("Penjelasan tentang jasa PayPal ini.")}</h2>
+          <p>{tr("Hal yang perlu Anda ketahui sebelum memakai layanan kami.")}</p>
+        </div>
+        <div className="explain-grid">
+          {ABOUT_SERVICE.map((item, i) => (
+            <article key={item.q}>
+              <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{tr(item.q)}</h3>
+              <p>{tr(item.a)}</p>
+            </article>
+          ))}
         </div>
       </section>
 

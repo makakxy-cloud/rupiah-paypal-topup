@@ -89,7 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Jasa top up saldo PayPal rate Rp 18.500/USD, jasa convert PayPal ke Rupiah, dan jasa bayar belanja website luar negeri. Bayar via BCA, Mandiri, BRI, DANA, OVO, GoPay. Proses 5–15 menit sejak 2018.",
+          "Jasa top up saldo PayPal rate Rp 18.500/USD, jasa convert PayPal ke Rupiah, dan jasa bayar belanja website luar negeri. Bayar via BCA, Mandiri, BRI, DANA, OVO, GoPay. Proses 5–15 menit.",
       },
       {
         name: "keywords",
@@ -105,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Jasa top up saldo PayPal, convert PayPal ke Rupiah, dan jasa bayar website luar negeri lewat bank lokal & e-wallet. Terpercaya sejak 2018.",
+          "Jasa top up saldo PayPal, convert PayPal ke Rupiah, dan jasa bayar website luar negeri lewat bank lokal & e-wallet.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -137,7 +137,7 @@ function RootShell({ children }: { children: ReactNode }) {
     "logo": "https://jasatoppay.com/favicon.svg",
     "sameAs": ["https://t.me/paypaldonecogel"],
     "description":
-      "Jasa top up saldo PayPal, jasa convert PayPal ke Rupiah, dan jasa bayar belanja luar negeri di Indonesia sejak 2018 melalui bank lokal dan e-wallet.",
+      "Jasa top up saldo PayPal, jasa convert PayPal ke Rupiah, dan jasa bayar belanja luar negeri di Indonesia melalui bank lokal dan e-wallet.",
     "telephone": "+6288274325328",
     "email": "support@donecogel.com",
     "openingHoursSpecification": [
@@ -216,6 +216,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <PreferencesProvider>
         <AuthProvider>
+          <div className="site-backdrop" aria-hidden="true"><span /><span /><span /></div>
           <SiteHeader />
           <Analytics />
           <Outlet />

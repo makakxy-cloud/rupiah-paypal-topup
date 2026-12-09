@@ -1,6 +1,6 @@
 # JasaTopPay (Done Cogel)
 
-> Layanan jasa PayPal terpercaya di Indonesia sejak 2018: Jasa Top Up Saldo PayPal, Jasa Convert PayPal ke Rupiah, dan Jasa Bayar Belanja di website luar negeri. Layanan independen, tidak berafiliasi dengan PayPal.
+> Layanan jasa PayPal terpercaya di Indonesia: Jasa Top Up Saldo PayPal, Jasa Convert PayPal ke Rupiah, dan Jasa Bayar Belanja di website luar negeri. Layanan independen, tidak berafiliasi dengan PayPal. Jasa convert tidak terafiliasi, tidak disponsori, dan tidak didukung oleh PayPal.
 
 ## Layanan Utama
 - [Jasa Top Up Saldo PayPal](https://jasatoppay.com/): isi saldo PayPal dengan pembayaran Rupiah lewat BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay, dan ShopeePay. Rate mulai Rp 18.500 per USD, proses 5–15 menit setelah pembayaran tervalidasi.

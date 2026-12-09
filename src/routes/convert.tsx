@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowRight, Globe2, Landmark, ShieldCheck, Timer } from 'lucide-react';
+import { ArrowRight, Globe2, Info, Landmark, ShieldCheck, Timer } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ConvertCalculator } from '@/components/convert-calculator';
 import { ConvertFlow } from '@/components/convert-flow';
@@ -10,7 +10,7 @@ import { articles } from '@/lib/articles';
 import { pageMetadata, SITE_URL } from '@/lib/metadata';
 
 const TITLE = 'Convert PayPal ke Rupiah';
-const DESCRIPTION = 'Convert saldo PayPal ke Rupiah via Teman & Keluarga (Friends & Family) dan cairkan ke BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay, atau ShopeePay dalam 5–15 menit.';
+const DESCRIPTION = 'Convert saldo PayPal ke Rupiah via Teman & Keluarga (Friends & Family) dan cairkan ke BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay, atau ShopeePay dalam 5–15 menit. Layanan independen, tidak terafiliasi dengan PayPal.';
 
 export const Route = createFileRoute('/convert')({
   head: () => {
@@ -48,6 +48,8 @@ function ConvertPage() {
   return (
     <main className="site-width section">
       <PageHeading eyebrow="CONVERT PAYPAL" title={TITLE} description="Ubah saldo PayPal hasil pembayaran dari luar negeri menjadi Rupiah di rekening atau e-wallet Anda." />
+
+      <p className="disclaimer-note" role="note"><Info size={18} aria-hidden="true" /><span>{tr('Jasa convert ini adalah layanan independen. Kami tidak terafiliasi, tidak disponsori, dan tidak didukung oleh PayPal. PayPal adalah merek dagang milik PayPal, Inc.')}</span></p>
 
       <div className="convert-grid">
         <ConvertCalculator />

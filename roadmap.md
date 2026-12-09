@@ -32,3 +32,10 @@
 - [x] Rate convert dijawab pengguna: < $100 Rp 14.000; mulai $100 dikonfirmasi admin; admin bisa mengubah rate.
 - [ ] Rate bisa diubah admin: tabel rate sudah ada di database, tetapi form di panel admin dan pembacaan rate di halaman belum dibuat (website masih memakai angka tetap 18.500 dan 14.000).
 - [ ] Belum selesai (kredit habis): 5 artikel convert, terjemahan Inggris halaman convert dan warta, label layanan convert di akun/panel admin, admin mengisi rate pesanan convert >= $100, pengecekan di browser.
+
+# Permintaan 9 Des
+- [x] Hapus "sejak 2018" di semua halaman.
+- [x] Keterangan jasa convert tidak terafiliasi dengan PayPal.
+- [x] Latar website beranimasi (cahaya bergerak, koin naik di bagian atas beranda).
+- [x] Penjelasan tambahan tentang jasa PayPal di halaman depan.
+- [x] 10 ulasan dengan nama karangan: tidak dibuat (ulasan harus asli; pemilik mengunggah lewat panel admin).
