@@ -2,6 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowRight, Globe2, Landmark, ShieldCheck, Timer } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ConvertCalculator } from '@/components/convert-calculator';
+import { ConvertFlow } from '@/components/convert-flow';
 import { ArticleCard } from '@/components/content-page';
 import { PageHeading } from '@/components/site';
 import { usePreferences } from '@/components/preferences';
@@ -9,7 +10,7 @@ import { articles } from '@/lib/articles';
 import { pageMetadata, SITE_URL } from '@/lib/metadata';
 
 const TITLE = 'Convert PayPal ke Rupiah';
-const DESCRIPTION = 'Convert saldo PayPal ke Rupiah dan cairkan ke BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay, atau ShopeePay. Cocok untuk freelancer yang menerima pembayaran dari luar negeri.';
+const DESCRIPTION = 'Convert saldo PayPal ke Rupiah via Teman & Keluarga (Friends & Family) dan cairkan ke BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay, atau ShopeePay dalam 5–15 menit.';
 
 export const Route = createFileRoute('/convert')({
   head: () => {
@@ -19,8 +20,13 @@ export const Route = createFileRoute('/convert')({
       scripts: [{
         type: 'application/ld+json',
         children: JSON.stringify({
-          '@context': 'https://schema.org', '@type': 'Service', name: TITLE, description: DESCRIPTION, url: `${SITE_URL}/convert`,
-          areaServed: 'ID', provider: { '@type': 'Organization', name: 'Done Cogel', url: `${SITE_URL}/` },
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: TITLE,
+          description: DESCRIPTION,
+          url: `${SITE_URL}/convert`,
+          areaServed: 'ID',
+          provider: { '@type': 'Organization', name: 'JasaTopPay (Done Cogel)', url: `${SITE_URL}/` },
         }),
       }],
     };
@@ -32,7 +38,7 @@ const POINTS = [
   { t: 'Terima pembayaran dari luar negeri', d: 'Klien membayar ke PayPal Anda, lalu saldo itu Anda convert menjadi Rupiah.', icon: Globe2 },
   { t: 'Cair ke bank atau e-wallet', d: 'BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay, dan ShopeePay.', icon: Landmark },
   { t: 'Proses 5–15 menit', d: 'Rupiah ditransfer setelah saldo PayPal Anda diterima dan divalidasi admin.', icon: Timer },
-  { t: 'Rate terlihat sejak awal', d: 'Kalkulator menampilkan rate dan jumlah Rupiah sebelum Anda memesan.', icon: ShieldCheck },
+  { t: 'Wajib kirim via Teman & Keluarga', d: 'Pengiriman wajib memilih Friends & Family agar saldo tidak ditahan 21 hari oleh PayPal.', icon: ShieldCheck },
 ];
 
 function ConvertPage() {
@@ -54,17 +60,25 @@ function ConvertPage() {
               </li>
             ))}
           </ul>
-          <h2 className="sub-heading">{tr('Cara convert')}</h2>
+
+          <h2 className="sub-heading">{tr('Panduan Kirim di PayPal (Wajib Teman & Keluarga)')}</h2>
           <ol className="plain-steps">
-            <li>{tr('Isi nominal, tujuan pencairan, dan email PayPal Anda, lalu buat pesanan.')}</li>
-            <li>{tr('Kirim pesanan ke admin lewat WhatsApp. Admin mengonfirmasi rate dan alamat PayPal tujuan.')}</li>
-            <li>{tr('Kirim saldo PayPal ke alamat tersebut dan kirim buktinya.')}</li>
-            <li>{tr('Setelah saldo tervalidasi, Rupiah ditransfer ke rekening atau e-wallet Anda.')}</li>
+            <li>{tr('Buat pesanan di kalkulator lalu konfirmasi rate dan email PayPal tujuan ke admin via WhatsApp.')}</li>
+            <li>{tr('Buka situs paypal.com atau aplikasi PayPal, lalu masuk ke menu Kirim & Minta (Send & Request).')}</li>
+            <li>{tr('Masukkan email PayPal tujuan dari admin dan ketik nominal USD sesuai pesanan.')}</li>
+            <li>{tr('Pada pilihan jenis pembayaran, wajib pilih "Untuk teman dan keluarga" (Sending to a friend / Friends & Family) — jangan pilih Barang & Jasa.')}</li>
+            <li>{tr('Periksa ringkasan lalu kirim saldo, kemudian kirim screenshot bukti transfer ke WhatsApp admin.')}</li>
+            <li>{tr('Admin memvalidasi saldo masuk dan mentransfer Rupiah ke rekening atau e-wallet Anda.')}</li>
           </ol>
-          <p className="subtle-note pay-note">{tr('Kami tidak pernah meminta kata sandi atau kode OTP PayPal Anda. Saldo harus berasal dari sumber yang sah dan penggunaan PayPal mengikuti ketentuan PayPal.')}</p>
+
+          <p className="subtle-note pay-note">
+            {tr('Penting: jika dikirim sebagai Barang & Jasa (Goods & Services), dana bisa tertahan hingga 21 hari oleh sistem PayPal sehingga pencairan ikut tertunda. Kami tidak pernah meminta kata sandi atau kode OTP PayPal Anda.')}
+          </p>
           <Button asChild variant="outline"><Link to="/lacak">{tr('Lacak Pesanan')} <ArrowRight /></Link></Button>
         </div>
       </div>
+
+      <ConvertFlow />
 
       {related.length > 0 && (
         <section className="related" aria-labelledby="convert-articles">
