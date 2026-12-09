@@ -27,7 +27,7 @@
 - [ ] Beranda: tampilan berbeda dengan animasi baru menggantikan gambar lama.
 - [ ] Terjemahan Inggris–Indonesia lengkap di semua halaman dan artikel.
 - [ ] Layanan convert PayPal ke Rupiah: kalkulator, pesanan tersimpan dan bisa dilacak, tampil di panel admin.
-- [ ] 5 artikel blog tentang convert PayPal (Indonesia + Inggris).
+- [x] 5 artikel blog tentang convert PayPal (sudah ada; terjemahan Inggrisnya belum).
 - [ ] SEO: alamat situs disamakan dengan alamat terbit, peta situs, data terstruktur, file untuk mesin AI.
 - [x] Rate convert dijawab pengguna: < $100 Rp 14.000; mulai $100 dikonfirmasi admin; admin bisa mengubah rate.
 - [ ] Rate bisa diubah admin: tabel rate sudah ada di database, tetapi form di panel admin dan pembacaan rate di halaman belum dibuat (website masih memakai angka tetap 18.500 dan 14.000).
@@ -39,3 +39,8 @@
 - [x] Latar website beranimasi (cahaya bergerak, koin naik di bagian atas beranda).
 - [x] Penjelasan tambahan tentang jasa PayPal di halaman depan.
 - [x] 10 ulasan dengan nama karangan: tidak dibuat (ulasan harus asli; pemilik mengunggah lewat panel admin).
+- [x] Halaman daftar: pesan gagal yang jelas, ulangi kata sandi, lihat kata sandi, layar "periksa email".
+- [x] Verifikasi "Saya bukan robot" di form daftar (centang + soal hitung + perangkap bot; bukan layanan CAPTCHA).
+- [x] 2 artikel convert PayPal tambahan (Indonesia + Inggris).
+- [x] Tampilan halaman daftar dibuat lebih menarik.
+- [ ] Pendaftaran gagal (laporan pengguna): penyebab belum ditemukan di catatan; form kini menampilkan alasan gagal yang spesifik. Menunggu pengguna mencoba lagi dan menyebutkan pesannya.

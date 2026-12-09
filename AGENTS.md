@@ -43,3 +43,4 @@ use the editor.
 - Records from the old external database have not been imported; do not imply they were until an export is loaded and verified.
 - Keep editorial articles in a typed bilingual data module with stable slugs and individual leaf routes so both languages remain directly discoverable.
 - Use a shared React preferences context for UI translations and themes; initialize browser preferences after hydration and retain browser-local display choices only.
+- The sign-up form's bot check (tick box, sum, trap field, minimum fill time) lives in src/lib/human-check.ts with tests; it runs in the browser only, so do not rely on it as server-side protection.

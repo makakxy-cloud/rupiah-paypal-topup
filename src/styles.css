@@ -531,3 +531,47 @@ details p { padding-bottom: 20px; color: var(--muted-foreground); }
 .explain-grid p { color: var(--muted-foreground); font-size: 15.5px; }
 @media (max-width: 900px) { .explain-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .explain-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Sign-up page */
+.field > label { font-size: 14px; font-weight: 600; }
+.field-hint { font-weight: 500; font-size: 13px; color: var(--muted-foreground); }
+.password-wrap { position: relative; }
+.password-wrap input { width: 100%; padding-right: 48px; }
+.password-wrap button { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; display: grid; place-items: center; border: 0; background: transparent; color: var(--muted-foreground); border-radius: 10px; cursor: pointer; }
+.auth-benefits { display: grid; gap: 6px; margin-top: 14px; font-size: 14px; }
+.auth-benefits li { display: flex; gap: 8px; align-items: center; }
+.auth-benefits svg { color: var(--success); flex-shrink: 0; }
+.robot-check { margin: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--muted); display: grid; gap: 12px; min-width: 0; }
+.robot-check legend { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); padding: 0 6px; }
+.robot-tick { display: flex; align-items: center; gap: 12px; font-weight: 700; cursor: pointer; }
+.robot-tick input { width: 24px; height: 24px; accent-color: var(--primary); flex-shrink: 0; }
+.robot-sum input { max-width: 120px; }
+.robot-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.auth-done { display: grid; gap: 14px; justify-items: start; }
+.auth-done strong { color: var(--foreground); overflow-wrap: anywhere; }
+
+.auth-split { width: 100%; max-width: 940px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); border-radius: 32px; overflow: hidden; box-shadow: var(--shadow-strong); border: 1px solid var(--border); }
+.auth-split .auth-card { max-width: none; border: 0; border-radius: 0; box-shadow: none; padding: 36px; }
+.auth-aside { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 18px; padding: 36px; color: var(--hero-foreground); background: radial-gradient(120% 90% at 85% 0%, var(--hero-bg-2) 0%, var(--hero-bg) 65%); }
+.auth-aside > * { position: relative; }
+.auth-aside .hero-badge { align-self: flex-start; }
+.auth-aside h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 800; }
+.auth-aside p { font-size: 13.5px; color: var(--hero-muted); }
+.auth-aside .auth-benefits { margin-top: 0; font-size: 15px; }
+.auth-aside .auth-benefits svg { color: var(--gold); }
+.auth-aside-art { position: absolute; inset: 0; }
+.auth-aside-art span { position: absolute; display: grid; place-items: center; border-radius: 50%; font-family: var(--font-display); font-weight: 800; color: var(--gold); border: 1.5px solid color-mix(in oklch, var(--gold) 55%, transparent); background: color-mix(in oklch, var(--gold) 10%, transparent); animation: auth-float 7s ease-in-out infinite alternate; }
+.auth-aside-art span:nth-child(1) { width: 92px; height: 92px; font-size: 34px; top: 34px; right: 30px; }
+.auth-aside-art span:nth-child(2) { width: 58px; height: 58px; font-size: 18px; top: 120px; right: 130px; animation-delay: -3s; }
+.auth-aside-art span:nth-child(3) { width: 40px; height: 40px; font-size: 15px; top: 40px; right: 150px; animation-delay: -5s; opacity: .7; }
+@keyframes auth-float { to { transform: translateY(-14px) rotate(8deg); } }
+@media (max-width: 800px) {
+  .auth-shell { padding-top: 24px; }
+  .auth-split { grid-template-columns: minmax(0, 1fr); border-radius: 24px; }
+  .auth-aside { padding: 24px; gap: 12px; }
+  .auth-aside p { display: none; }
+  .auth-aside-art span:nth-child(1) { width: 56px; height: 56px; font-size: 20px; top: 16px; right: 16px; }
+  .auth-aside-art span:nth-child(2), .auth-aside-art span:nth-child(3) { display: none; }
+  .auth-split .auth-card { padding: 24px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .auth-aside-art span { animation: none; } }
