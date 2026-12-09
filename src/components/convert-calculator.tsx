@@ -7,7 +7,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/components/auth-provider';
 import { usePreferences } from '@/components/preferences';
 import { myProfileQuery, rememberOrder } from '@/lib/orders';
-import { CONVERT_RATE_LARGE, CONVERT_RATE_SMALL, CONVERT_SERVICE, CONVERT_THRESHOLD_USD, convertRate, convertTotal, rupiah, whatsappUrl } from '@/lib/paypal';
+import { CONVERT_SERVICE, CONVERT_THRESHOLD_USD, rupiah, whatsappUrl } from '@/lib/paypal';
+import { useRates } from '@/lib/rates';
 
 const METHODS = ['DANA', 'OVO', 'GoPay', 'ShopeePay', 'BCA', 'Mandiri', 'BNI', 'BRI', 'Bank lainnya'];
 const QUICK_AMOUNTS = [25, 50, 100, 250, 500];
@@ -17,6 +18,7 @@ type Placed = { id: string; usd: number; rate: number | null; total: number | nu
 export function ConvertCalculator() {
   const { tr } = usePreferences();
   const { user } = useAuth();
+  const rates = useRates();
   const profile = useQuery({ ...myProfileQuery(user?.id ?? ''), enabled: Boolean(user) });
   const [amount, setAmount] = useState('100');
   const [method, setMethod] = useState('DANA');
@@ -35,8 +37,8 @@ export function ConvertCalculator() {
   }, [profile.data]);
 
   const usd = Number(amount) || 0;
-  const rate = convertRate(usd);
-  const total = convertTotal(usd);
+  const rate = usd >= CONVERT_THRESHOLD_USD ? rates.convert_rate_large : rates.convert_rate_small;
+  const total = rate === null ? null : Math.max(0, usd) * rate;
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -51,7 +53,7 @@ export function ConvertCalculator() {
   };
 
   const message = placed
-    ? `Halo Admin Done Cogel, saya ingin konfirmasi pesanan.\nID Transaksi: ${placed.id}\nLayanan: ${CONVERT_SERVICE}\nNominal: $${placed.usd} USD\nRate: ${placed.rate === null ? 'mohon dikonfirmasi' : `${rupiah(placed.rate)} per USD`}\nSaya menerima: ${placed.total === null ? 'mohon dikonfirmasi' : rupiah(placed.total)}\nCairkan ke: ${placed.method} ${placed.account}\nEmail PayPal pengirim: ${placed.email}\nMohon info alamat PayPal tujuan, terima kasih.`
+    ? `Halo Admin Done Cogel, saya ingin konfirmasi pesanan.\nID Transaksi: ${placed.id}\nLayanan: ${CONVERT_SERVICE}\nNominal: $${placed.usd} USD\nMetode kirim PayPal: Teman & Keluarga (Friends & Family)\nRate: ${placed.rate === null ? 'mohon dikonfirmasi' : `${rupiah(placed.rate)} per USD`}\nSaya menerima: ${placed.total === null ? 'mohon dikonfirmasi' : rupiah(placed.total)}\nCairkan ke: ${placed.method} ${placed.account}\nEmail PayPal pengirim: ${placed.email}\nMohon info alamat PayPal tujuan, terima kasih.`
     : '';
 
   return (
@@ -62,8 +64,8 @@ export function ConvertCalculator() {
           <span className="rate-pill">{rate === null ? tr('Dikonfirmasi admin') : `1 USD = ${rupiah(rate)}`}</span>
         </div>
         <dl className="rate-tiers">
-          <div data-active={usd < CONVERT_THRESHOLD_USD}><dt>{tr('Di bawah')} ${CONVERT_THRESHOLD_USD}</dt><dd>{rupiah(CONVERT_RATE_SMALL)}</dd></div>
-          <div data-active={usd >= CONVERT_THRESHOLD_USD}><dt>{tr('Mulai')} ${CONVERT_THRESHOLD_USD}</dt><dd>{CONVERT_RATE_LARGE === null ? tr('Dikonfirmasi admin') : rupiah(CONVERT_RATE_LARGE)}</dd></div>
+          <div data-active={usd < CONVERT_THRESHOLD_USD}><dt>{tr('Di bawah')} ${CONVERT_THRESHOLD_USD}</dt><dd>{rupiah(rates.convert_rate_small)}</dd></div>
+          <div data-active={usd >= CONVERT_THRESHOLD_USD}><dt>{tr('Mulai')} ${CONVERT_THRESHOLD_USD}</dt><dd>{rates.convert_rate_large === null ? tr('Dikonfirmasi admin') : rupiah(rates.convert_rate_large)}</dd></div>
         </dl>
 
         <label className="field" htmlFor="convert-usd"><span>{tr('Saldo PayPal yang di-convert')}</span></label>
@@ -102,7 +104,10 @@ export function ConvertCalculator() {
         <Button className="order-button" type="submit" size="lg" disabled={busy}>
           {busy ? tr('Menyimpan pesanan…') : tr('Buat pesanan convert')} <ArrowRight />
         </Button>
-        <p className="calc-footnote"><ShieldCheck size={13} />{tr('Rate dapat berubah. Jangan kirim saldo sebelum admin mengonfirmasi rate dan alamat PayPal tujuan.')}</p>
+        <p className="calc-footnote">
+          <ShieldCheck size={13} />
+          {tr('Wajib kirim saldo lewat Teman & Keluarga (Friends & Family) setelah admin mengonfirmasi rate dan alamat PayPal tujuan.')}
+        </p>
       </form>
 
       {placed && (
@@ -116,6 +121,7 @@ export function ConvertCalculator() {
             <dl>
               <div><dt>{tr('Layanan')}</dt><dd>{tr(CONVERT_SERVICE)}</dd></div>
               <div><dt>{tr('Nominal')}</dt><dd>${placed.usd} USD</dd></div>
+              <div><dt>{tr('Metode kirim PayPal')}</dt><dd>{tr('Wajib Teman & Keluarga (F&F)')}</dd></div>
               <div><dt>{tr('Cairkan ke')}</dt><dd>{placed.method} {placed.account}</dd></div>
               <div><dt>{tr('Anda menerima')}</dt><dd>{placed.total === null ? tr('Dikonfirmasi admin') : rupiah(placed.total)}</dd></div>
             </dl>
