@@ -8,14 +8,14 @@ import { OrderProgress, StatusBadge } from '@/components/order-progress';
 import { usePreferences } from '@/components/preferences';
 import { pageMetadata } from '@/lib/metadata';
 import { formatDate, isFinalStatus, lastOrder, trackOrderQuery } from '@/lib/orders';
-import { rupiah, whatsappUrl } from '@/lib/paypal';
+import { CONVERT_SERVICE, rupiah, whatsappUrl } from '@/lib/paypal';
 
 export const Route = createFileRoute('/lacak')({
   validateSearch: (s: Record<string, unknown>): { id?: string } => {
     const id = s['id'];
     return typeof id === 'string' && /^[A-Za-z0-9-]{4,20}$/.test(id) ? { id: id.toUpperCase() } : {};
   },
-  head: () => pageMetadata('Lacak Pesanan Top Up PayPal', 'Cek status pesanan top up saldo PayPal Anda secara langsung dengan ID transaksi.', '/lacak'),
+  head: () => pageMetadata('Lacak Pesanan PayPal (Live)', 'Cek status pesanan top up dan convert saldo PayPal Anda secara langsung dengan ID transaksi.', '/lacak'),
   component: LacakPage,
 });
 
@@ -32,8 +32,7 @@ function LacakPage() {
   const order = useQuery({
     ...trackOrderQuery(id ?? ''),
     enabled: Boolean(id),
-    // Keeps the page current while the order is still moving.
-    refetchInterval: (q) => (q.state.data && !isFinalStatus(q.state.data.status) ? 15_000 : false),
+    refetchInterval: (q) => (q.state.data && !isFinalStatus(q.state.data.status) ? 10_000 : false),
   });
 
   const submit = (e: FormEvent) => {
@@ -43,10 +42,11 @@ function LacakPage() {
   };
 
   const data = order.data;
+  const isConvert = data?.service === CONVERT_SERVICE;
 
   return (
     <main className="site-width section track-page">
-      <PageHeading eyebrow="STATUS PESANAN LANGSUNG" title="Lacak Pesanan Anda" description="Masukkan ID transaksi untuk memeriksa proses validasi pembayaran dan pengiriman saldo PayPal Anda." />
+      <PageHeading eyebrow="STATUS PESANAN LANGSUNG" title="Lacak Pesanan Anda" description="Masukkan ID transaksi untuk memeriksa status validasi pembayaran dan proses pesanan PayPal Anda secara live." />
 
       <form className="track-form" onSubmit={submit}>
         <Search size={18} aria-hidden="true" />
@@ -72,28 +72,36 @@ function LacakPage() {
       {data && (
         <article className="panel track-result" aria-live="polite">
           <div className="order-row">
-            <div><span className="muted">{tr('ID transaksi')}</span><h2 className="order-id">{data.id}</h2></div>
+            <div>
+              <span className="muted">{tr(data.service || 'Top Up Saldo PayPal')}</span>
+              <h2 className="order-id">{data.id}</h2>
+            </div>
             <StatusBadge status={data.status} />
           </div>
           <dl className="admin-facts">
-            <div><dt>{tr('Nominal top up')}</dt><dd>${Number(data.amount_usd)} USD</dd></div>
-            <div><dt>{tr('Total bayar')}</dt><dd>{Number(data.total_idr) > 0 ? rupiah(Number(data.total_idr)) : tr('Dikonfirmasi admin')}</dd></div>
-            <div><dt>{tr('Bayar melalui')}</dt><dd>{data.payment_method}</dd></div>
-            <div><dt>{tr('Email PayPal tujuan')}</dt><dd>{data.paypal_email_masked}</dd></div>
+            <div><dt>{tr('Nominal')}</dt><dd>${Number(data.amount_usd)} USD</dd></div>
+            <div><dt>{tr(isConvert ? 'Anda menerima' : 'Total bayar')}</dt><dd>{Number(data.total_idr) > 0 ? rupiah(Number(data.total_idr)) : tr('Dikonfirmasi admin')}</dd></div>
+            <div><dt>{tr(isConvert ? 'Cairkan ke' : 'Bayar melalui')}</dt><dd>{data.payment_method}</dd></div>
+            <div><dt>{tr(isConvert ? 'Email PayPal pengirim' : 'Email PayPal tujuan')}</dt><dd>{data.paypal_email_masked}</dd></div>
             <div><dt>{tr('Dibuat')}</dt><dd>{formatDate(data.created_at)}</dd></div>
             <div><dt>{tr('Diperbarui')}</dt><dd>{formatDate(data.updated_at)}</dd></div>
           </dl>
           {data.admin_note && <p className="order-note">{tr('Catatan admin')}: {data.admin_note}</p>}
-          <OrderProgress status={data.status} />
+          <OrderProgress status={data.status} isConvert={isConvert} />
           <div className="track-actions">
             <Button asChild>
-              <a href={whatsappUrl(`Halo Admin Done Cogel, saya ingin menanyakan status pesanan top up ID: ${data.id}`)} target="_blank" rel="noopener noreferrer">
+              <a href={whatsappUrl(`Halo Admin Done Cogel, saya ingin menanyakan status pesanan ID: ${data.id}`)} target="_blank" rel="noopener noreferrer">
                 <MessageCircle />{tr('Hubungi admin via WhatsApp')}<ArrowRight />
               </a>
             </Button>
             <Button variant="outline" disabled={order.isFetching} onClick={() => void order.refetch()}><RefreshCw />{tr('Perbarui status')}</Button>
           </div>
-          {!isFinalStatus(data.status) && <p className="muted track-auto">{tr('Halaman ini memeriksa status terbaru secara otomatis.')}</p>}
+          {!isFinalStatus(data.status) && (
+            <p className="muted track-auto">
+              <span className="live-dot" style={{ display: 'inline-block', marginRight: '8px' }} aria-hidden="true" />
+              {tr('Live: halaman ini memeriksa status terbaru secara otomatis setiap 10 detik.')}
+            </p>
+          )}
         </article>
       )}
     </main>
