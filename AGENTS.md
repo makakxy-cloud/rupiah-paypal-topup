@@ -44,3 +44,4 @@ use the editor.
 - Keep editorial articles in a typed bilingual data module with stable slugs and individual leaf routes so both languages remain directly discoverable.
 - Use a shared React preferences context for UI translations and themes; initialize browser preferences after hydration and retain browser-local display choices only.
 - The sign-up form's bot check (tick box, sum, trap field, minimum fill time) lives in src/lib/human-check.ts with tests; it runs in the browser only, so do not rely on it as server-side protection.
+- Google sign-in calls lovable.auth.signInWithOAuth from src/integrations/lovable, never supabase.auth.signInWithOAuth, which fails with "missing OAuth secret" on Lovable Cloud.
