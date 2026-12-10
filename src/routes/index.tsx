@@ -8,29 +8,29 @@ import { Button } from '@/components/ui/button';
 import { BenefitsSection, TelegramSection } from '@/components/site';
 import { Calculator } from '@/components/calculator';
 import { TopupFlow } from '@/components/topup-flow';
-import { TELEGRAM_URL, rupiah } from '@/lib/paypal';
+import { TESTIMONI_URL, rupiah } from '@/lib/paypal';
 import { useRates } from '@/lib/rates';
 import content from '@/data/source-content.json';
 
 export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
-      { title: 'Jasa Top Up Saldo PayPal, Convert & Jasa Bayar — JasaTopPay' },
+      { title: 'Jasa Top Up Saldo USD, Convert & Jasa Bayar — JasaTopPay' },
       {
         name: 'description',
         content:
-          'Jasa top up saldo PayPal rate Rp 18.500 per USD, jasa convert PayPal ke Rupiah, dan jasa bayar belanja luar negeri. Bayar lewat BCA, Mandiri, BRI, DANA, OVO, atau GoPay dalam 5–15 menit.',
+          'Jasa top up saldo USD rate Rp 18.500 per USD, jasa convert saldo USD ke Rupiah, dan jasa bayar belanja luar negeri. Bayar lewat BCA, Mandiri, BRI, DANA, OVO, atau GoPay dalam 5–15 menit.',
       },
       {
         name: 'keywords',
         content:
-          'jasa top up saldo paypal, top up paypal, isi saldo paypal, beli saldo paypal, jasa bayar, jasa bayar belanja, jasa convert paypal, convert paypal ke rupiah, top up paypal via dana, top up paypal via bca, jasatoppay, done cogel',
+          'jasa top up saldo usd, top up saldo usd, isi saldo usd, beli saldo usd, jasa bayar, jasa bayar belanja, jasa convert saldo usd, convert saldo usd ke rupiah, top up saldo usd via dana, top up saldo usd via bca, jasatoppay, done cogel',
       },
-      { property: 'og:title', content: 'Jasa Top Up Saldo PayPal, Convert & Jasa Bayar — JasaTopPay' },
+      { property: 'og:title', content: 'Jasa Top Up Saldo USD, Convert & Jasa Bayar — JasaTopPay' },
       {
         property: 'og:description',
         content:
-          'Top up saldo PayPal rate Rp 18.500/USD, convert PayPal ke Rupiah, dan jasa bayar belanja website luar negeri lewat bank lokal & e-wallet.',
+          'Top up saldo USD rate Rp 18.500/USD, convert saldo USD ke Rupiah, dan jasa bayar belanja website luar negeri lewat bank lokal & e-wallet.',
       },
       { property: 'og:type', content: 'website' },
       { property: 'og:url', content: 'https://jasatoppay.com' },
@@ -67,12 +67,12 @@ export const Route = createFileRoute('/')({
 });
 
 const ABOUT_SERVICE = [
-  { q: "Apa itu jasa PayPal ini?", a: "JasaTopPay (Done Cogel) adalah perantara untuk pengguna PayPal di Indonesia. Anda membayar atau menerima Rupiah lewat bank dan e-wallet lokal, sedangkan saldo PayPal dalam USD kami kirim atau kami terima sesuai pesanan Anda." },
-  { q: "Untuk siapa layanan ini?", a: "Untuk Anda yang perlu saldo PayPal tetapi tidak punya kartu kredit, freelancer dan penjual yang dibayar klien luar negeri lewat PayPal, serta pembeli yang ingin berbelanja di website luar negeri." },
-  { q: "Apa saja yang bisa dibantu?", a: "Top up mengisi saldo PayPal Anda. Convert mengubah saldo PayPal menjadi Rupiah di rekening atau e-wallet. Jasa Bayar Belanja berarti admin membayarkan belanja Anda di website luar negeri." },
+  { q: "Apa itu jasa saldo USD ini?", a: "JasaTopPay (Done Cogel) adalah perantara untuk pengguna Dompet Digital USD di Indonesia. Anda membayar atau menerima Rupiah lewat bank dan e-wallet lokal, sedangkan saldo USD kami kirim atau kami terima sesuai pesanan Anda." },
+  { q: "Untuk siapa layanan ini?", a: "Untuk Anda yang perlu saldo USD tetapi tidak punya kartu kredit, freelancer dan penjual yang dibayar klien luar negeri lewat Dompet Digital USD, serta pembeli yang ingin berbelanja di website luar negeri." },
+  { q: "Apa saja yang bisa dibantu?", a: "Top up mengisi saldo USD Anda. Convert mengubah saldo USD menjadi Rupiah di rekening atau e-wallet. Jasa Bayar Belanja berarti admin membayarkan belanja Anda di website luar negeri." },
   { q: "Bagaimana transaksinya berjalan?", a: "Anda menghitung total di kalkulator, membuat pesanan, lalu mengonfirmasi ke admin lewat WhatsApp. Setiap pesanan mendapat ID transaksi sehingga statusnya bisa dipantau di halaman Lacak Pesanan." },
-  { q: "Apa yang tidak pernah kami minta?", a: "Kami tidak pernah meminta kata sandi, kode OTP, atau akses masuk ke akun PayPal Anda. Yang dibutuhkan hanya email PayPal tujuan dan data pembayaran Anda." },
-  { q: "Apakah ini layanan resmi PayPal?", a: "Bukan. Ini layanan independen yang tidak terafiliasi, tidak disponsori, dan tidak didukung oleh PayPal. PayPal adalah merek dagang milik PayPal, Inc." },
+  { q: "Apa yang tidak pernah kami minta?", a: "Kami tidak pernah meminta kata sandi, kode OTP, atau akses masuk ke akun Dompet Digital USD Anda. Yang dibutuhkan hanya email Dompet Digital USD tujuan dan data pembayaran Anda." },
+  { q: "Apakah ini layanan resmi penyedia dompet digital?", a: "Bukan. Ini layanan independen yang tidak terafiliasi, tidak disponsori, dan tidak didukung oleh penyedia dompet digital mana pun." },
 ];
 
 function Home() {
@@ -88,9 +88,9 @@ function Home() {
         </div>
         <div className="site-width hero-grid">
           <div className="hero-copy">
-            <span className="hero-badge"><ShieldCheck size={14} />{tr("JASA TOP UP SALDO PAYPAL TERPERCAYA")}</span>
-            <h1>{tr("Top up saldo PayPal.")} <em>{tr("Cepat. Mudah.")} {tr("Terpercaya.")}</em></h1>
-            <p>{tr("Isi saldo PayPal Anda dengan rate Rp 18.500 per USD. Bayar pakai transfer bank atau e-wallet lokal, saldo dikirim langsung ke email PayPal Anda.")}</p>
+            <span className="hero-badge"><ShieldCheck size={14} />{tr("JASA TOP UP SALDO USD TERPERCAYA")}</span>
+            <h1>{tr("Top up saldo USD.")} <em>{tr("Cepat. Mudah.")} {tr("Terpercaya.")}</em></h1>
+            <p>{tr("Isi saldo USD Anda dengan rate Rp 18.500 per USD. Bayar pakai transfer bank atau e-wallet lokal, saldo dikirim langsung ke email Dompet Digital USD Anda.")}</p>
             <dl className="hero-stats">
               <div><dt>{tr("Rate top up")}</dt><dd>{rupiah(rates.topup_rate)}<small>/ USD</small></dd></div>
               <div><dt>{tr("Proses")}</dt><dd>5–15<small>{tr("menit")}</small></dd></div>
@@ -98,7 +98,7 @@ function Home() {
             </dl>
             <div className="hero-actions">
               <Button asChild size="lg" variant="outline">
-                <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer"><Send />{tr("Lihat Testimoni")} <ArrowUpRight /></a>
+                <a href={TESTIMONI_URL} target="_blank" rel="noopener noreferrer"><Send />{tr("Lihat Testimoni")} <ArrowUpRight /></a>
               </Button>
               <Button asChild size="lg" variant="ghost"><Link to="/lacak"><Search />{tr("Lacak Pesanan")}</Link></Button>
             </div>
@@ -118,18 +118,18 @@ function Home() {
       <section className="section site-width" aria-labelledby="services-title">
         <div className="section-heading">
           <span className="eyebrow">{tr("LAYANAN KAMI")}</span>
-          <h2 id="services-title">{tr("Tiga layanan untuk kebutuhan PayPal Anda.")}</h2>
+          <h2 id="services-title">{tr("Tiga layanan untuk kebutuhan Dompet Digital USD Anda.")}</h2>
         </div>
         <div className="service-duo">
           <a href="#kalkulator">
-            <h3>{tr("Top Up Saldo PayPal")}</h3>
-            <p>{tr("Saldo dikirim ke akun PayPal Anda dengan rate")} {rupiah(rates.topup_rate)} {tr("per USD.")}</p>
-            <span>{tr("Top Up PayPal Sekarang")} <ArrowRight size={16} /></span>
+            <h3>{tr("Top Up Saldo USD")}</h3>
+            <p>{tr("Saldo dikirim ke akun Dompet Digital USD Anda dengan rate")} {rupiah(rates.topup_rate)} {tr("per USD.")}</p>
+            <span>{tr("Top Up Saldo USD Sekarang")} <ArrowRight size={16} /></span>
           </a>
           <Link to="/convert">
-            <h3>{tr("Convert PayPal ke Rupiah")}</h3>
-            <p>{tr("Cairkan saldo PayPal Anda ke rekening bank lokal atau e-wallet Indonesia dalam 5–15 menit.")}</p>
-            <span>{tr("Convert PayPal Sekarang")} <ArrowRight size={16} /></span>
+            <h3>{tr("Convert Saldo USD ke Rupiah")}</h3>
+            <p>{tr("Cairkan saldo USD Anda ke rekening bank lokal atau e-wallet Indonesia dalam 5–15 menit.")}</p>
+            <span>{tr("Convert Saldo USD Sekarang")} <ArrowRight size={16} /></span>
           </Link>
           <Link to="/jasa-bayar">
             <h3>{tr("Jasa Bayar Belanja")}</h3>
@@ -142,7 +142,7 @@ function Home() {
       <section className="section site-width" aria-labelledby="about-service-title">
         <div className="section-heading">
           <span className="eyebrow">{tr("TENTANG LAYANAN")}</span>
-          <h2 id="about-service-title">{tr("Penjelasan tentang jasa PayPal ini.")}</h2>
+          <h2 id="about-service-title">{tr("Penjelasan tentang jasa saldo USD ini.")}</h2>
           <p>{tr("Hal yang perlu Anda ketahui sebelum memakai layanan kami.")}</p>
         </div>
         <div className="explain-grid">
@@ -193,10 +193,10 @@ function Home() {
         <div className="cta-band">
           <div>
             <Zap size={22} />
-            <h2>{tr("Siap mengisi saldo PayPal Anda?")}</h2>
+            <h2>{tr("Siap mengisi saldo USD Anda?")}</h2>
             <p>{tr("Hitung total, buat pesanan, dan pantau prosesnya sampai saldo masuk.")}</p>
           </div>
-          <Button asChild size="lg"><a href="#kalkulator">{tr("Top Up PayPal Sekarang")} <ArrowRight /></a></Button>
+          <Button asChild size="lg"><a href="#kalkulator">{tr("Top Up Saldo USD Sekarang")} <ArrowRight /></a></Button>
         </div>
       </section>
     </>

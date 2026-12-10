@@ -3,7 +3,7 @@
 @source "../src";
 @custom-variant dark (&:is(.dark *));
 
-/* Design: "ink & gold". Deep navy ink on warm paper, PayPal-gold highlights, a dark hero that
+/* Design: "ink & gold". Deep navy ink on warm paper, gold highlights, a dark hero that
    holds the top up calculator, large rounded panels. All colors are tokens below. */
 @theme inline {
   --color-background: var(--background);
@@ -427,9 +427,9 @@ details p { padding-bottom: 20px; color: var(--muted-foreground); }
 .flow-bar b { display: block; height: 100%; width: 12%; border-radius: 999px; background: var(--gold); transition: width 1.4s ease; }
 .flow-track { display: flex; justify-content: space-between; align-items: center; }
 .flow-track span { width: 8px; height: 8px; border-radius: 50%; background: var(--hero-line); }
-.flow-at-0 .flow-node-pay, .flow-at-1 .flow-node-check, .flow-at-2 .flow-node-paypal { opacity: 1; transform: scale(1); border-color: var(--gold); background: oklch(1 0 0 / .1); }
+.flow-at-0 .flow-node-pay, .flow-at-1 .flow-node-check, .flow-at-2 .flow-node-wallet { opacity: 1; transform: scale(1); border-color: var(--gold); background: oklch(1 0 0 / .1); }
 .flow-at-1 .flow-ring, .flow-at-2 .flow-ring { border-color: var(--gold); color: var(--gold); }
-.flow-at-2 .flow-node-paypal strong { color: var(--gold); }
+.flow-at-2 .flow-node-wallet strong { color: var(--gold); }
 .flow-at-2 .flow-bar b { width: 100%; }
 .flow-at-0 .flow-track:nth-of-type(2) span, .flow-at-1 .flow-track:nth-of-type(4) span { background: var(--gold); }
 .flow-playing.flow-at-0 .flow-track:nth-of-type(2) span, .flow-playing.flow-at-1 .flow-track:nth-of-type(4) span { animation: flow-dot 1.1s ease-in-out infinite; }

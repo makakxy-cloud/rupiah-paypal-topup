@@ -7,17 +7,17 @@ import { useRates } from '@/lib/rates';
 const STEPS = [
   {
     t: 'Isi kalkulator & konfirmasi admin',
-    d: 'Masukkan nominal USD dan rekening/e-wallet tujuan, lalu kirim pesanan ke WhatsApp untuk konfirmasi rate dan email PayPal admin.',
+    d: 'Masukkan nominal USD dan rekening/e-wallet tujuan, lalu kirim pesanan ke WhatsApp untuk konfirmasi rate dan email Dompet Digital USD admin.',
     icon: MessageCircle,
   },
   {
     t: 'Wajib pilih Teman & Keluarga (Friends & Family)',
-    d: 'Saat kirim saldo di PayPal, wajib pilih "Untuk teman dan keluarga / Friends & Family" (bukan Barang & Jasa) agar tidak terkena hold 21 hari.',
+    d: 'Saat kirim saldo di Dompet Digital USD, wajib pilih "Untuk teman dan keluarga / Friends & Family" (bukan Barang & Jasa) agar tidak terkena hold 21 hari.',
     icon: Users,
   },
   {
     t: 'Kirim bukti & admin memvalidasi',
-    d: 'Kirim tangkapan layar bukti kirim PayPal ke WhatsApp admin. Admin mengecek saldo yang sudah masuk.',
+    d: 'Kirim tangkapan layar bukti kirim saldo USD ke WhatsApp admin. Admin mengecek saldo yang sudah masuk.',
     icon: ShieldCheck,
   },
   {
@@ -58,7 +58,7 @@ export function ConvertFlow() {
     <section className="section site-width" aria-labelledby="convert-flow-title">
       <div className="section-heading section-heading-row">
         <div>
-          <span className="eyebrow">{tr('CARA CONVERT PAYPAL')}</span>
+          <span className="eyebrow">{tr('CARA CONVERT SALDO USD')}</span>
           <h2 id="convert-flow-title">{tr('Wajib kirim lewat Teman & Keluarga.')}</h2>
           <p>{tr('Ikuti 4 langkah ini supaya saldo langsung diterima tanpa tertahan 21 hari.')}</p>
         </div>
@@ -71,7 +71,7 @@ export function ConvertFlow() {
       <div className="flow-grid">
         <div className={`flow-stage flow-at-${visualStage}${playing ? ' flow-playing' : ''}`} aria-hidden="true">
           <div className="flow-node flow-node-pay">
-            <span className="flow-node-label">{tr('Anda kirim PayPal')}</span>
+            <span className="flow-node-label">{tr('Anda kirim saldo USD')}</span>
             <strong>-${EXAMPLE_USD}.00</strong>
             <span className="flow-chips">
               <i><Send size={10} /> {tr('Teman & Keluarga')}</i>
@@ -83,7 +83,7 @@ export function ConvertFlow() {
             <span className="flow-node-label">{tr('Admin memvalidasi')}</span>
           </div>
           <div className="flow-track"><span /><span /><span /></div>
-          <div className="flow-node flow-node-paypal">
+          <div className="flow-node flow-node-wallet">
             <span className="flow-node-label">{tr('Rupiah masuk')}</span>
             <strong>+{rupiah(exampleIdr)}</strong>
             <span className="flow-chips"><i>BCA</i><i>DANA</i><i>GoPay</i></span>

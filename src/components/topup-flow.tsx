@@ -6,12 +6,12 @@ import { rupiah, topupTotal } from '@/lib/paypal';
 const STEPS = [
   { t: 'Masukkan nominal top up', d: 'Hitung total pembayaran di kalkulator dengan rate Rp 18.500 per USD.', icon: Smartphone },
   { t: 'Konfirmasi dengan admin', d: 'Kirim detail pesanan via WhatsApp. Admin mengonfirmasi pesanan dan tujuan pembayaran.', icon: ShieldCheck },
-  { t: 'Saldo PayPal masuk', d: 'Setelah pembayaran tervalidasi, saldo dikirim ke email PayPal Anda.', icon: Wallet },
+  { t: 'Saldo USD masuk', d: 'Setelah pembayaran tervalidasi, saldo dikirim ke email Dompet Digital USD Anda.', icon: Wallet },
 ] as const;
 
 const EXAMPLE_USD = 10;
 
-// An animated walk-through of a top up: Rupiah goes in, the admin checks it, PayPal balance comes out.
+// An animated walk-through of a top up: Rupiah goes in, the admin checks it, USD balance comes out.
 // It starts by itself unless the visitor prefers reduced motion, and the button stops it.
 export function TopupFlow() {
   const { tr } = usePreferences();
@@ -55,8 +55,8 @@ export function TopupFlow() {
             <span className="flow-node-label">{tr('Admin memvalidasi')}</span>
           </div>
           <div className="flow-track"><span /><span /><span /></div>
-          <div className="flow-node flow-node-paypal">
-            <span className="flow-node-label">{tr('Saldo PayPal Anda')}</span>
+          <div className="flow-node flow-node-wallet">
+            <span className="flow-node-label">{tr('Saldo USD Anda')}</span>
             <strong>+${EXAMPLE_USD}.00</strong>
             <span className="flow-bar"><b /></span>
           </div>

@@ -14,9 +14,9 @@ export const Route = createFileRoute('/_authenticated/akun')({
   head: () => ({
     meta: [
       { title: 'Akun Saya — Done Cogel' },
-      { name: 'description', content: 'Riwayat pesanan top up saldo PayPal dan data akun Anda.' },
+      { name: 'description', content: 'Riwayat pesanan top up saldo USD dan data akun Anda.' },
       { property: 'og:title', content: 'Akun Saya — Done Cogel' },
-      { property: 'og:description', content: 'Riwayat pesanan top up saldo PayPal dan data akun Anda.' },
+      { property: 'og:description', content: 'Riwayat pesanan top up saldo USD dan data akun Anda.' },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary' },
       { name: 'robots', content: 'noindex, nofollow' },

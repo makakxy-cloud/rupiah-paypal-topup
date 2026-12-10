@@ -102,7 +102,7 @@ function OrdersTab() {
           ))}
         </div>
         <form className="admin-search" onSubmit={submitSearch}>
-          <input aria-label="Cari pesanan" placeholder="Cari ID, WhatsApp, atau email PayPal" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <input aria-label="Cari pesanan" placeholder="Cari ID, WhatsApp, atau email Dompet Digital USD" value={search} onChange={(e) => setSearch(e.target.value)} />
           <Button type="submit" size="sm"><Search />Cari</Button>
         </form>
       </div>
@@ -122,7 +122,7 @@ function OrdersTab() {
             <dl className="admin-facts">
               <div><dt>Pelanggan</dt><dd>{o.customer_name}</dd></div>
               <div><dt>WhatsApp</dt><dd>{o.whatsapp}</dd></div>
-              <div><dt>Email PayPal</dt><dd>{o.paypal_email}</dd></div>
+              <div><dt>Email Dompet Digital USD</dt><dd>{o.paypal_email}</dd></div>
               <div><dt>Bayar melalui</dt><dd>{o.payment_method}</dd></div>
               <div><dt>Nominal</dt><dd>${Number(o.amount_usd)} USD</dd></div>
               <div><dt>Total</dt><dd>{rupiah(Number(o.total_idr))}</dd></div>

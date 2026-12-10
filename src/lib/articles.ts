@@ -28,7 +28,7 @@ const firstSentence = (text: string) => {
 export const articles: Article[] = [
   ...extra.map((a) => ({ ...a, section: 'blog' as const })),
   ...content.blogsData.map((a, i) => ({
-    slug: slugify(a.t), title: a.t, description: a.d, topic: BLOG_TOPICS[i] ?? 'PayPal', body: a.full, section: 'blog' as const,
+    slug: slugify(a.t), title: a.t, description: a.d, topic: BLOG_TOPICS[i] ?? 'Dompet Digital USD', body: a.full, section: 'blog' as const,
   })),
   ...content.education.map((a) => ({
     slug: slugify(a.t), title: a.t, description: firstSentence(a.full), topic: 'Panduan Lengkap', body: a.full, section: 'panduan' as const,

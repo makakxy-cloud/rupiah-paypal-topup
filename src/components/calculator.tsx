@@ -49,7 +49,7 @@ export function Calculator() {
   };
 
   const message = placed
-    ? `Halo Admin Done Cogel, saya ingin konfirmasi pesanan.\nID Transaksi: ${placed.id}\nLayanan: ${TOPUP_SERVICE}\nNominal top up: $${placed.usd} USD\nRate: ${rupiah(TOPUP_RATE)} per USD\nTotal bayar: ${rupiah(placed.total)}\nBayar melalui: ${placed.method}\nEmail PayPal tujuan: ${placed.email}\nMohon diproses, terima kasih.`
+    ? `Halo Admin Done Cogel, saya ingin konfirmasi pesanan.\nID Transaksi: ${placed.id}\nLayanan: ${TOPUP_SERVICE}\nNominal top up: $${placed.usd} USD\nRate: ${rupiah(TOPUP_RATE)} per USD\nTotal bayar: ${rupiah(placed.total)}\nBayar melalui: ${placed.method}\nEmail Dompet Digital USD tujuan: ${placed.email}\nMohon diproses, terima kasih.`
     : '';
 
   return (
@@ -75,7 +75,7 @@ export function Calculator() {
         <div className="form-row">
           <label className="field"><span>{tr('Bayar melalui')}</span>
             <select value={method} onChange={(e) => setMethod(e.target.value)}>{METHODS.map((m) => <option key={m} value={m}>{tr(m)}</option>)}</select></label>
-          <label className="field"><span>{tr('Email PayPal tujuan')}</span>
+          <label className="field"><span>{tr('Email Dompet Digital USD tujuan')}</span>
             <input type="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nama@email.com" /></label>
         </div>
         <div className="form-row">
@@ -109,7 +109,7 @@ export function Calculator() {
               <div><dt>{tr('Layanan')}</dt><dd>{tr(TOPUP_SERVICE)}</dd></div>
               <div><dt>{tr('Nominal top up')}</dt><dd>${placed.usd} USD</dd></div>
               <div><dt>{tr('Bayar melalui')}</dt><dd>{placed.method}</dd></div>
-              <div><dt>{tr('Email PayPal tujuan')}</dt><dd>{placed.email}</dd></div>
+              <div><dt>{tr('Email Dompet Digital USD tujuan')}</dt><dd>{placed.email}</dd></div>
               <div><dt>{tr('Total bayar')}</dt><dd>{rupiah(placed.total)}</dd></div>
             </dl>
             <Button asChild className="order-button" size="lg">

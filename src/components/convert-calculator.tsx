@@ -53,7 +53,7 @@ export function ConvertCalculator() {
   };
 
   const message = placed
-    ? `Halo Admin Done Cogel, saya ingin konfirmasi pesanan.\nID Transaksi: ${placed.id}\nLayanan: ${CONVERT_SERVICE}\nNominal: $${placed.usd} USD\nMetode kirim PayPal: Teman & Keluarga (Friends & Family)\nRate: ${placed.rate === null ? 'mohon dikonfirmasi' : `${rupiah(placed.rate)} per USD`}\nSaya menerima: ${placed.total === null ? 'mohon dikonfirmasi' : rupiah(placed.total)}\nCairkan ke: ${placed.method} ${placed.account}\nEmail PayPal pengirim: ${placed.email}\nMohon info alamat PayPal tujuan, terima kasih.`
+    ? `Halo Admin Done Cogel, saya ingin konfirmasi pesanan.\nID Transaksi: ${placed.id}\nLayanan: ${CONVERT_SERVICE}\nNominal: $${placed.usd} USD\nMetode kirim saldo USD: Teman & Keluarga (Friends & Family)\nRate: ${placed.rate === null ? 'mohon dikonfirmasi' : `${rupiah(placed.rate)} per USD`}\nSaya menerima: ${placed.total === null ? 'mohon dikonfirmasi' : rupiah(placed.total)}\nCairkan ke: ${placed.method} ${placed.account}\nEmail Dompet Digital USD pengirim: ${placed.email}\nMohon info alamat Dompet Digital USD tujuan, terima kasih.`
     : '';
 
   return (
@@ -68,7 +68,7 @@ export function ConvertCalculator() {
           <div data-active={usd >= CONVERT_THRESHOLD_USD}><dt>{tr('Mulai')} ${CONVERT_THRESHOLD_USD}</dt><dd>{rates.convert_rate_large === null ? tr('Dikonfirmasi admin') : rupiah(rates.convert_rate_large)}</dd></div>
         </dl>
 
-        <label className="field" htmlFor="convert-usd"><span>{tr('Saldo PayPal yang di-convert')}</span></label>
+        <label className="field" htmlFor="convert-usd"><span>{tr('Saldo USD yang di-convert')}</span></label>
         <div className="amount-input">
           <span>$</span>
           <input id="convert-usd" type="number" min="1" max="100000" step="0.01" required value={amount} onChange={(e) => setAmount(e.target.value)} aria-label={tr('Nominal convert USD')} />
@@ -86,7 +86,7 @@ export function ConvertCalculator() {
           <label className="field"><span>{tr('Nomor rekening / e-wallet')}</span>
             <input required inputMode="numeric" pattern="[0-9 \-]{5,30}" maxLength={30} value={account} onChange={(e) => setAccount(e.target.value)} /></label>
         </div>
-        <label className="field"><span>{tr('Email PayPal pengirim')}</span>
+        <label className="field"><span>{tr('Email Dompet Digital USD pengirim')}</span>
           <input type="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nama@email.com" /></label>
         <div className="form-row">
           <label className="field"><span>{tr('Nama Anda')}</span>
@@ -106,7 +106,7 @@ export function ConvertCalculator() {
         </Button>
         <p className="calc-footnote">
           <ShieldCheck size={13} />
-          {tr('Wajib kirim saldo lewat Teman & Keluarga (Friends & Family) setelah admin mengonfirmasi rate dan alamat PayPal tujuan.')}
+          {tr('Wajib kirim saldo lewat Teman & Keluarga (Friends & Family) setelah admin mengonfirmasi rate dan alamat Dompet Digital USD tujuan.')}
         </p>
       </form>
 
@@ -121,7 +121,7 @@ export function ConvertCalculator() {
             <dl>
               <div><dt>{tr('Layanan')}</dt><dd>{tr(CONVERT_SERVICE)}</dd></div>
               <div><dt>{tr('Nominal')}</dt><dd>${placed.usd} USD</dd></div>
-              <div><dt>{tr('Metode kirim PayPal')}</dt><dd>{tr('Wajib Teman & Keluarga (F&F)')}</dd></div>
+              <div><dt>{tr('Metode kirim saldo USD')}</dt><dd>{tr('Wajib Teman & Keluarga (F&F)')}</dd></div>
               <div><dt>{tr('Cairkan ke')}</dt><dd>{placed.method} {placed.account}</dd></div>
               <div><dt>{tr('Anda menerima')}</dt><dd>{placed.total === null ? tr('Dikonfirmasi admin') : rupiah(placed.total)}</dd></div>
             </dl>

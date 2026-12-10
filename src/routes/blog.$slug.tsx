@@ -87,10 +87,10 @@ function ArticlePage() {
         </div>
         <aside className="article-cta">
           <div>
-            <strong>{tr('Butuh Top Up Saldo PayPal?')}</strong>
-            <p>{tr('Rate top up saldo PayPal')} {rupiah(TOPUP_RATE)} / USD. {tr('Hitung total dan buat pesanan dalam satu menit.')}</p>
+            <strong>{tr('Butuh Top Up Saldo USD?')}</strong>
+            <p>{tr('Rate top up saldo USD')} {rupiah(TOPUP_RATE)} / USD. {tr('Hitung total dan buat pesanan dalam satu menit.')}</p>
           </div>
-          <Button asChild size="lg"><Link to="/" hash="kalkulator">{tr('Top Up PayPal Sekarang')} <ArrowRight /></Link></Button>
+          <Button asChild size="lg"><Link to="/" hash="kalkulator">{tr('Top Up Saldo USD Sekarang')} <ArrowRight /></Link></Button>
         </aside>
       </article>
       <section className="related" aria-labelledby="related-title">

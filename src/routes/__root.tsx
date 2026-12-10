@@ -84,28 +84,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
-        title: "JasaTopPay — Jasa Top Up Saldo PayPal, Convert & Jasa Bayar",
+        title: "JasaTopPay — Jasa Top Up Saldo USD, Convert & Jasa Bayar",
       },
       {
         name: "description",
         content:
-          "Jasa top up saldo PayPal rate Rp 18.500/USD, jasa convert PayPal ke Rupiah, dan jasa bayar belanja website luar negeri. Bayar via BCA, Mandiri, BRI, DANA, OVO, GoPay. Proses 5–15 menit.",
+          "Jasa top up saldo USD rate Rp 18.500/USD, jasa convert saldo USD ke Rupiah, dan jasa bayar belanja website luar negeri. Bayar via BCA, Mandiri, BRI, DANA, OVO, GoPay. Proses 5–15 menit.",
       },
       {
         name: "keywords",
         content:
-          "jasa top up saldo paypal, top up paypal, isi saldo paypal, jasa bayar, jasa bayar belanja luar negeri, jasa convert paypal, convert paypal ke rupiah, top up paypal via dana, top up paypal via bca, jasatoppay, done cogel",
+          "jasa top up saldo usd, top up saldo usd, isi saldo usd, jasa bayar, jasa bayar belanja luar negeri, jasa convert saldo usd, convert saldo usd ke rupiah, top up saldo usd via dana, top up saldo usd via bca, jasatoppay, done cogel",
       },
       { name: "author", content: "JasaTopPay (Done Cogel)" },
       { property: "og:site_name", content: "JasaTopPay — Done Cogel" },
       {
         property: "og:title",
-        content: "JasaTopPay — Jasa Top Up Saldo PayPal, Convert & Jasa Bayar",
+        content: "JasaTopPay — Jasa Top Up Saldo USD, Convert & Jasa Bayar",
       },
       {
         property: "og:description",
         content:
-          "Jasa top up saldo PayPal, convert PayPal ke Rupiah, dan jasa bayar website luar negeri lewat bank lokal & e-wallet.",
+          "Jasa top up saldo USD, convert saldo USD ke Rupiah, dan jasa bayar website luar negeri lewat bank lokal & e-wallet.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -135,9 +135,8 @@ function RootShell({ children }: { children: ReactNode }) {
     "alternateName": ["Done Cogel", "TransferCepat"],
     "url": "https://jasatoppay.com",
     "logo": "https://jasatoppay.com/favicon.svg",
-    "sameAs": ["https://t.me/paypaldonecogel"],
     "description":
-      "Jasa top up saldo PayPal, jasa convert PayPal ke Rupiah, dan jasa bayar belanja luar negeri di Indonesia melalui bank lokal dan e-wallet.",
+      "Jasa top up saldo USD, jasa convert saldo USD ke Rupiah, dan jasa bayar belanja luar negeri di Indonesia melalui bank lokal dan e-wallet.",
     "telephone": "+6288274325328",
     "email": "support@donecogel.com",
     "openingHoursSpecification": [
@@ -159,24 +158,24 @@ function RootShell({ children }: { children: ReactNode }) {
     "paymentAccepted": "Bank Transfer, BCA, Mandiri, BNI, BRI, DANA, GoPay, OVO, ShopeePay",
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Layanan Jasa PayPal JasaTopPay",
+      "name": "Layanan Jasa Saldo USD JasaTopPay",
       "itemListElement": [
         {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "Jasa Top Up Saldo PayPal",
+            "name": "Jasa Top Up Saldo USD",
             "url": "https://jasatoppay.com/",
-            "description": "Pengisian saldo PayPal dengan pembayaran Rupiah lewat bank lokal dan e-wallet, proses 5–15 menit.",
+            "description": "Pengisian saldo USD dengan pembayaran Rupiah lewat bank lokal dan e-wallet, proses 5–15 menit.",
           },
         },
         {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "Jasa Convert PayPal ke Rupiah",
+            "name": "Jasa Convert Saldo USD ke Rupiah",
             "url": "https://jasatoppay.com/convert",
-            "description": "Pencairan saldo PayPal ke rekening bank lokal dan e-wallet Indonesia.",
+            "description": "Pencairan saldo USD ke rekening bank lokal dan e-wallet Indonesia.",
           },
         },
         {

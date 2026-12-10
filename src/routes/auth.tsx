@@ -12,9 +12,9 @@ export const Route = createFileRoute('/auth')({
   head: () => ({
     meta: [
       { title: 'Masuk atau Daftar — Done Cogel' },
-      { name: 'description', content: 'Masuk ke akun Done Cogel untuk melihat riwayat dan status pesanan top up dan convert PayPal Anda.' },
+      { name: 'description', content: 'Masuk ke akun Done Cogel untuk melihat riwayat dan status pesanan top up dan convert saldo USD Anda.' },
       { property: 'og:title', content: 'Masuk atau Daftar — Done Cogel' },
-      { property: 'og:description', content: 'Masuk untuk melihat riwayat dan status pesanan top up saldo PayPal Anda.' },
+      { property: 'og:description', content: 'Masuk untuk melihat riwayat dan status pesanan top up saldo USD Anda.' },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary' },
       { name: 'robots', content: 'noindex, follow' },
@@ -129,15 +129,15 @@ function AuthPage() {
       <aside className="auth-aside">
         <div className="auth-aside-art" aria-hidden="true"><span>$</span><span>Rp</span><span>$</span></div>
         <span className="hero-badge"><ShieldCheck size={14} />{tr('AKUN DONE COGEL')}</span>
-        <h2>{tr('Satu akun untuk semua pesanan PayPal Anda.')}</h2>
+        <h2>{tr('Satu akun untuk semua pesanan saldo USD Anda.')}</h2>
         <ul className="auth-benefits">
           {SIGNUP_BENEFITS.map((b) => <li key={b}><Check size={15} aria-hidden="true" />{tr(b)}</li>)}
         </ul>
-        <p>{tr('Kami tidak pernah meminta kata sandi atau kode OTP PayPal Anda.')}</p>
+        <p>{tr('Kami tidak pernah meminta kata sandi atau kode OTP Dompet Digital USD Anda.')}</p>
       </aside>
       <div className="panel auth-card">
         <h1>{tr(title)}</h1>
-        <p className="muted">{tr('Pantau semua pesanan top up dan convert PayPal Anda di satu tempat.')}</p>
+        <p className="muted">{tr('Pantau semua pesanan top up dan convert saldo USD Anda di satu tempat.')}</p>
 
         {mode !== 'lupa' && (
           <div className="segmented" role="tablist" aria-label={tr('Pilih masuk atau daftar')}>

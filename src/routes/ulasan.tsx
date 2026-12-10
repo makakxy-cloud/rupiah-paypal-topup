@@ -9,10 +9,10 @@ import { usePreferences } from '@/components/preferences';
 import { supabase } from '@/integrations/supabase/client';
 import { pageMetadata } from '@/lib/metadata';
 import { approvedReviewsQuery, reviewStatsQuery, timeAgo } from '@/lib/reviews';
-import { TELEGRAM_URL } from '@/lib/paypal';
+import { TESTIMONI_URL } from '@/lib/paypal';
 
 export const Route = createFileRoute('/ulasan')({
-  head: () => pageMetadata('Ulasan Jasa Top Up Saldo PayPal', 'Ulasan pelanggan jasa top up saldo PayPal Done Cogel, ditampilkan setelah diperiksa admin.', '/ulasan'),
+  head: () => pageMetadata('Ulasan Jasa Top Up Saldo USD', 'Ulasan pelanggan jasa top up saldo USD Done Cogel, ditampilkan setelah diperiksa admin.', '/ulasan'),
   component: UlasanPage,
 });
 
@@ -50,7 +50,7 @@ function UlasanPage() {
 
   return (
     <main className="site-width section reviews-page">
-      <PageHeading eyebrow="KEPUASAN PELANGGAN" title="Ulasan & Testimoni" description="Pengalaman pelanggan dalam menggunakan jasa top up saldo PayPal kami." />
+      <PageHeading eyebrow="KEPUASAN PELANGGAN" title="Ulasan & Testimoni" description="Pengalaman pelanggan dalam menggunakan jasa top up saldo USD kami." />
 
       <div className="panel review-summary">
         <div>
@@ -70,7 +70,7 @@ function UlasanPage() {
           ) : (
             <Button asChild><Link to="/auth"><MessageSquarePlus />{tr('Masuk untuk menulis ulasan')}</Link></Button>
           )}
-          <Button asChild variant="outline"><a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer"><Send />{tr('Bukti transaksi di Telegram')}</a></Button>
+          <Button asChild variant="outline"><a href={TESTIMONI_URL} target="_blank" rel="noopener noreferrer"><Send />{tr('Minta bukti transaksi via WhatsApp')}</a></Button>
         </div>
       </div>
 

@@ -67,7 +67,7 @@ function PayForMePage() {
               </li>
             ))}
           </ol>
-          <p className="subtle-note pay-note">{tr('Biaya jasa dikonfirmasi admin sebelum Anda membayar. Kami tidak memerlukan kata sandi akun toko maupun akun PayPal Anda. Pembelian mengikuti ketentuan toko yang bersangkutan dan hukum yang berlaku.')}</p>
+          <p className="subtle-note pay-note">{tr('Biaya jasa dikonfirmasi admin sebelum Anda membayar. Kami tidak memerlukan kata sandi akun toko maupun akun Dompet Digital USD Anda. Pembelian mengikuti ketentuan toko yang bersangkutan dan hukum yang berlaku.')}</p>
         </div>
 
         <form className="panel form-stack" onSubmit={submit} aria-labelledby="pay-form-title">
@@ -79,7 +79,7 @@ function PayForMePage() {
           <label className="field"><span>{tr('Catatan (opsional)')}</span>
             <textarea rows={3} maxLength={400} value={note} onChange={(e) => setNote(e.target.value)} /></label>
           <Button type="submit" size="lg"><MessageCircle />{tr('Kirim ke admin via WhatsApp')}<ArrowRight /></Button>
-          <p className="muted modal-hint">{tr('Butuh saldo di akun PayPal Anda sendiri?')} <Link to="/" hash="kalkulator" className="text-link">{tr('Top Up PayPal')}</Link></p>
+          <p className="muted modal-hint">{tr('Butuh saldo di akun Dompet Digital USD Anda sendiri?')} <Link to="/" hash="kalkulator" className="text-link">{tr('Top Up Saldo USD')}</Link></p>
         </form>
       </div>
     </main>

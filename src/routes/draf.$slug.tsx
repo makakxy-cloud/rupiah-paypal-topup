@@ -4,7 +4,7 @@ import { findDraft, noindex, wordCount } from '@/lib/drafts';
 export const Route = createFileRoute('/draf/$slug')({
   loader: ({ params }) => { const a = findDraft(params.slug); if (!a) throw notFound(); return a; },
   head: ({ loaderData: a }) => ({ meta: [
-    { title: a ? `${a.seoTitle} — Panduan PayPal Indonesia` : 'Draf tidak ditemukan' },
+    { title: a ? `${a.seoTitle} — Panduan Dompet Digital USD Indonesia` : 'Draf tidak ditemukan' },
     { name: 'description', content: a?.metaDescription ?? '' },
     { property: 'og:title', content: a?.seoTitle ?? 'Draf' },
     { property: 'og:description', content: a?.metaDescription ?? '' },
@@ -37,7 +37,7 @@ function Page() {
       {a.faq.map((f, i) => <details key={i}><summary>{f.q}</summary><p>{f.a}</p></details>)}
       <h2>Kesimpulan</h2>
       {paras(a.conclusion)}
-      <h2>Sumber resmi</h2>
+      {a.sources.length > 0 && <h2>Sumber resmi</h2>}
       <ul>{a.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}</ul>
     </main>
   );

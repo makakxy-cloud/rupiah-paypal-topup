@@ -31,7 +31,7 @@ export function ArticleList({ title, description, eyebrow, articles }: { title: 
       <PageHeading eyebrow={eyebrow} title={title} description={description} />
       <div className="search-box">
         <Search size={18} aria-hidden="true" />
-        <input type="search" aria-label={tr('Cari artikel')} placeholder={tr('Cari artikel top up atau panduan PayPal…')} value={query} onChange={(e) => setQuery(e.target.value)} />
+        <input type="search" aria-label={tr('Cari artikel')} placeholder={tr('Cari artikel top up atau panduan Dompet Digital USD…')} value={query} onChange={(e) => setQuery(e.target.value)} />
       </div>
       <div className="article-grid">
         {filtered.map((a) => <ArticleCard key={a.slug} article={a} />)}

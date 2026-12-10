@@ -4,8 +4,8 @@ import { usePreferences } from '@/components/preferences';
 
 const CONVERT_STEPS = [
   { title: 'Pesanan tercatat', text: 'ID transaksi dibuat dan pesanan masuk ke admin.' },
-  { title: 'Menunggu saldo PayPal', text: 'Kirim saldo via Teman & Keluarga (Friends & Family) setelah rate dikonfirmasi admin.' },
-  { title: 'Memvalidasi saldo masuk', text: 'Admin memeriksa saldo PayPal yang Anda kirim.' },
+  { title: 'Menunggu saldo USD', text: 'Kirim saldo via Teman & Keluarga (Friends & Family) setelah rate dikonfirmasi admin.' },
+  { title: 'Memvalidasi saldo masuk', text: 'Admin memeriksa saldo USD yang Anda kirim.' },
   { title: 'Convert selesai', text: 'Rupiah ditransfer ke rekening bank atau e-wallet tujuan Anda.' },
 ] as const;
 

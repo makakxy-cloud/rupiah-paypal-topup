@@ -8,14 +8,14 @@ import { OrderProgress, StatusBadge } from '@/components/order-progress';
 import { usePreferences } from '@/components/preferences';
 import { pageMetadata } from '@/lib/metadata';
 import { formatDate, isFinalStatus, lastOrder, trackOrderQuery } from '@/lib/orders';
-import { CONVERT_SERVICE, rupiah, whatsappUrl } from '@/lib/paypal';
+import { isConvertService, serviceLabel, rupiah, whatsappUrl } from '@/lib/paypal';
 
 export const Route = createFileRoute('/lacak')({
   validateSearch: (s: Record<string, unknown>): { id?: string } => {
     const id = s['id'];
     return typeof id === 'string' && /^[A-Za-z0-9-]{4,20}$/.test(id) ? { id: id.toUpperCase() } : {};
   },
-  head: () => pageMetadata('Lacak Pesanan PayPal (Live)', 'Cek status pesanan top up dan convert saldo PayPal Anda secara langsung dengan ID transaksi.', '/lacak'),
+  head: () => pageMetadata('Lacak Pesanan Saldo USD (Live)', 'Cek status pesanan top up dan convert saldo USD Anda secara langsung dengan ID transaksi.', '/lacak'),
   component: LacakPage,
 });
 
@@ -42,11 +42,12 @@ function LacakPage() {
   };
 
   const data = order.data;
-  const isConvert = data?.service === CONVERT_SERVICE;
+  // Stored orders carry their own service text; show our clean label instead of whatever is stored.
+  const isConvert = isConvertService(data?.service);
 
   return (
     <main className="site-width section track-page">
-      <PageHeading eyebrow="STATUS PESANAN LANGSUNG" title="Lacak Pesanan Anda" description="Masukkan ID transaksi untuk memeriksa status validasi pembayaran dan proses pesanan PayPal Anda secara live." />
+      <PageHeading eyebrow="STATUS PESANAN LANGSUNG" title="Lacak Pesanan Anda" description="Masukkan ID transaksi untuk memeriksa status validasi pembayaran dan proses pesanan saldo USD Anda secara live." />
 
       <form className="track-form" onSubmit={submit}>
         <Search size={18} aria-hidden="true" />
@@ -73,7 +74,7 @@ function LacakPage() {
         <article className="panel track-result" aria-live="polite">
           <div className="order-row">
             <div>
-              <span className="muted">{tr(data.service || 'Top Up Saldo PayPal')}</span>
+              <span className="muted">{tr(serviceLabel(data.service))}</span>
               <h2 className="order-id">{data.id}</h2>
             </div>
             <StatusBadge status={data.status} />
@@ -82,7 +83,7 @@ function LacakPage() {
             <div><dt>{tr('Nominal')}</dt><dd>${Number(data.amount_usd)} USD</dd></div>
             <div><dt>{tr(isConvert ? 'Anda menerima' : 'Total bayar')}</dt><dd>{Number(data.total_idr) > 0 ? rupiah(Number(data.total_idr)) : tr('Dikonfirmasi admin')}</dd></div>
             <div><dt>{tr(isConvert ? 'Cairkan ke' : 'Bayar melalui')}</dt><dd>{data.payment_method}</dd></div>
-            <div><dt>{tr(isConvert ? 'Email PayPal pengirim' : 'Email PayPal tujuan')}</dt><dd>{data.paypal_email_masked}</dd></div>
+            <div><dt>{tr(isConvert ? 'Email Dompet Digital USD pengirim' : 'Email Dompet Digital USD tujuan')}</dt><dd>{data.paypal_email_masked}</dd></div>
             <div><dt>{tr('Dibuat')}</dt><dd>{formatDate(data.created_at)}</dd></div>
             <div><dt>{tr('Diperbarui')}</dt><dd>{formatDate(data.updated_at)}</dd></div>
           </dl>

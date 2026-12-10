@@ -9,45 +9,45 @@ import { usePreferences } from '@/components/preferences';
 export const Route = createFileRoute('/berita')({
   head: () =>
     pageMetadata(
-      'Warta PayPal untuk Pengguna Top Up',
-      'Informasi seputar kebijakan PayPal, kurs, dan keamanan transaksi yang perlu diketahui sebelum top up saldo PayPal.', '/berita'),
+      'Warta Dompet Digital USD untuk Pengguna Top Up',
+      'Informasi seputar kebijakan Dompet Digital USD, kurs, dan keamanan transaksi yang perlu diketahui sebelum top up saldo USD.', '/berita'),
   component: BeritaPage,
 });
 
 // Warta Asli Berdasarkan Kebijakan & Regulasi Resmi Finansial
-const FAKTA_BERITA_PAYPAL = [
+const FAKTA_BERITA = [
   {
     kategori: 'KURS & BIAYA',
-    judul: 'Memahami Biaya Konversi Mata Uang PayPal Saat Membayar dalam Dolar',
-    ringkasan: 'PayPal menerapkan selisih konversi mata uang sekitar 3% hingga 4% di atas kurs dasar setiap kali pembayaran ditarik dari kartu berdenominasi Rupiah. Dengan saldo USD yang sudah tersedia di akun, pembayaran dalam dolar dipotong langsung dari saldo tanpa konversi tambahan. Inilah alasan banyak pengguna memilih top up saldo terlebih dahulu sebelum bertransaksi.',
+    judul: 'Memahami Biaya Konversi Mata Uang Dompet Digital USD Saat Membayar dalam Dolar',
+    ringkasan: 'Dompet Digital USD menerapkan selisih konversi mata uang sekitar 3% hingga 4% di atas kurs dasar setiap kali pembayaran ditarik dari kartu berdenominasi Rupiah. Dengan saldo USD yang sudah tersedia di akun, pembayaran dalam dolar dipotong langsung dari saldo tanpa konversi tambahan. Inilah alasan banyak pengguna memilih top up saldo terlebih dahulu sebelum bertransaksi.',
     ikon: TrendingUp,
     sumber: 'Kebijakan Finansial Valas Global',
   },
   {
     kategori: 'KEBIJAKAN AKUN',
     judul: 'Mekanisme Penahanan Dana 21 Hari (Payment Hold) untuk Transaksi Goods & Services',
-    ringkasan: 'Berdasarkan User Agreement resmi PayPal, dana dari kategori Goods & Services (G&S) dapat ditahan hingga 21 hari untuk memitigasi risiko sengketa pembeli. Seller dapat memotong masa tunggu ini menjadi 24-48 jam dengan memperbarui status pesanan menjadi "Virtual Product / Service Delivered" dan meminta pembeli melakukan konfirmasi penerimaan di akun mereka.',
+    ringkasan: 'Berdasarkan User Agreement resmi Dompet Digital USD, dana dari kategori Goods & Services (G&S) dapat ditahan hingga 21 hari untuk memitigasi risiko sengketa pembeli. Seller dapat memotong masa tunggu ini menjadi 24-48 jam dengan memperbarui status pesanan menjadi "Virtual Product / Service Delivered" dan meminta pembeli melakukan konfirmasi penerimaan di akun mereka.',
     ikon: FileCheck,
-    sumber: 'PayPal Seller Protection Policy',
+    sumber: 'Dompet Digital USD Seller Protection Policy',
   },
   {
-    kategori: 'SALDO PAYPAL',
-    judul: 'Cara Saldo PayPal Bertambah di Akun Indonesia',
-    ringkasan: 'Akun PayPal Indonesia umumnya tidak menyediakan fitur isi saldo langsung dari rekening bank lokal. Saldo bertambah ketika akun menerima kiriman atau pembayaran dari akun PayPal lain. Karena itu, top up saldo dilakukan dengan menerima kiriman saldo ke alamat email PayPal Anda, tanpa perlu membagikan kata sandi maupun kode OTP.',
+    kategori: 'SALDO USD',
+    judul: 'Cara Saldo USD Bertambah di Akun Indonesia',
+    ringkasan: 'Akun Dompet Digital USD Indonesia umumnya tidak menyediakan fitur isi saldo langsung dari rekening bank lokal. Saldo bertambah ketika akun menerima kiriman atau pembayaran dari akun Dompet Digital USD lain. Karena itu, top up saldo dilakukan dengan menerima kiriman saldo ke alamat email Dompet Digital USD Anda, tanpa perlu membagikan kata sandi maupun kode OTP.',
     ikon: Landmark,
-    sumber: 'Pusat Bantuan PayPal',
+    sumber: 'Pusat Bantuan Dompet Digital USD',
   },
   {
     kategori: 'KEAMANAN SIBER',
     judul: 'Adopsi Standar FIDO2 & Kunci Sandi (Passkeys) untuk Mencegah Pembajakan Akun',
-    ringkasan: 'Sistem keamanan siber global mengimbau seluruh pengguna PayPal untuk mengaktifkan Autentikasi Dua Faktor (2FA) menggunakan aplikasi seperti Google Authenticator daripada SMS OTP guna menghindari ancaman SIM-swapping. Hindari login menggunakan VPN komersial karena IP yang berganti drastis akan langsung memicu sensor keamanan pembatasan akun sementara.',
+    ringkasan: 'Sistem keamanan siber global mengimbau seluruh pengguna Dompet Digital USD untuk mengaktifkan Autentikasi Dua Faktor (2FA) menggunakan aplikasi seperti Google Authenticator daripada SMS OTP guna menghindari ancaman SIM-swapping. Hindari login menggunakan VPN komersial karena IP yang berganti drastis akan langsung memicu sensor keamanan pembatasan akun sementara.',
     ikon: ShieldAlert,
     sumber: 'Pusat Keamanan Siber Finansial',
   },
   {
     kategori: 'TRANSAKSI GLOBAL',
     judul: 'Perbedaan Mendasar Proteksi Transaksi: Friends & Family vs Goods & Services',
-    ringkasan: 'Metode Friends & Family (F&F) tidak memiliki proteksi pembeli namun bebas potongan biaya di sisi penerima jika bersumber dari saldo utama. Sebaliknya, metode komersial (G&S) mengenakan fee standar PayPal (rata-rata 4.4% + flat fee) dan mencakup perlindungan penuh melalui Resolution Center resmi.',
+    ringkasan: 'Metode Friends & Family (F&F) tidak memiliki proteksi pembeli namun bebas potongan biaya di sisi penerima jika bersumber dari saldo utama. Sebaliknya, metode komersial (G&S) mengenakan fee standar Dompet Digital USD (rata-rata 4.4% + flat fee) dan mencakup perlindungan penuh melalui Resolution Center resmi.',
     ikon: Globe,
     sumber: 'Dokumentasi Transaksi Digital Asia',
   },
@@ -56,7 +56,7 @@ const FAKTA_BERITA_PAYPAL = [
 function BeritaPage() {
   const { tr, language } = usePreferences();
   const [currentDate, setCurrentDate] = useState('');
-  const [items, setItems] = useState(FAKTA_BERITA_PAYPAL);
+  const [items, setItems] = useState(FAKTA_BERITA);
   const [isShuffling, setIsShuffling] = useState(false);
 
   // Tanggal otomatis update harian mengikuti tanggal kalender nyata
@@ -74,14 +74,14 @@ function BeritaPage() {
   const handleShuffle = () => {
     setIsShuffling(true);
     setTimeout(() => {
-      setItems([...FAKTA_BERITA_PAYPAL].sort(() => Math.random() - 0.5));
+      setItems([...FAKTA_BERITA].sort(() => Math.random() - 0.5));
       setIsShuffling(false);
     }, 300);
   };
 
   return (
     <main className="site-width section">
-      <PageHeading eyebrow="WARTA & REGULASI RESMI" title="Warta & Edukasi Finansial PayPal" description="Pembaruan terverifikasi seputar kebijakan sistem PayPal, kurs valuta asing, dan keamanan transaksi digital." />
+      <PageHeading eyebrow="WARTA & REGULASI RESMI" title="Warta & Edukasi Finansial Dompet Digital USD" description="Pembaruan terverifikasi seputar kebijakan sistem Dompet Digital USD, kurs valuta asing, dan keamanan transaksi digital." />
 
       <div className="panel news-bar">
         <span><Calendar size={18} /> {tr('Edisi hari ini')}: <strong>{currentDate || '…'}</strong></span>

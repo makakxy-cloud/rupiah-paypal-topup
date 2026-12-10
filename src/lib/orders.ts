@@ -8,7 +8,7 @@ export const ORDER_STEPS = [
   { title: 'Pesanan tercatat', text: 'ID transaksi dibuat dan pesanan masuk ke admin.' },
   { title: 'Menunggu pembayaran', text: 'Bayar sesuai total yang dikonfirmasi admin, lalu kirim bukti bayar.' },
   { title: 'Memvalidasi pembayaran', text: 'Admin mencocokkan pembayaran dengan pesanan Anda.' },
-  { title: 'Top up selesai', text: 'Saldo dikirim ke email PayPal tujuan.' },
+  { title: 'Top up selesai', text: 'Saldo dikirim ke email Dompet Digital USD tujuan.' },
 ] as const;
 
 /** How many of the four steps are done for a status; a cancelled order has none. */

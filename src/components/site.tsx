@@ -4,11 +4,11 @@ import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, BadgeDollarSign, Clock, Mail, Menu, MessageCircle, Search, Send, ShieldCheck, UserRound, Wallet, X, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { TELEGRAM_URL, whatsappUrl } from '@/lib/paypal';
+import { TESTIMONI_URL, whatsappUrl } from '@/lib/paypal';
 
 export const benefits = [
   { title: 'Rate Rp 18.500 per USD', text: 'Satu rate untuk semua nominal top up. Total pembayaran terlihat sebelum Anda memesan.', icon: BadgeDollarSign },
-  { title: 'Proses 5–15 menit', text: 'Saldo dikirim ke email PayPal Anda setelah pembayaran tervalidasi oleh admin.', icon: Zap },
+  { title: 'Proses 5–15 menit', text: 'Saldo dikirim ke email Dompet Digital USD Anda setelah pembayaran tervalidasi oleh admin.', icon: Zap },
   { title: 'Bayar pakai bank & e-wallet', text: 'BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay, dan ShopeePay.', icon: Wallet },
   { title: 'Pesanan bisa dilacak', text: 'Setiap top up mendapat ID transaksi untuk memantau status pesanan.', icon: Search },
 ];
@@ -27,7 +27,7 @@ export function Brand({ onClick }: { onClick?: () => void }) {
   return (
     <Link to="/" className="brand" {...(onClick ? { onClick } : {})}>
       <span className="brand-mark" aria-hidden="true">$</span>
-      <span>done<span className="brand-accent">cogel</span><small>TOP UP SALDO PAYPAL</small></span>
+      <span>done<span className="brand-accent">cogel</span><small>TOP UP SALDO USD</small></span>
     </Link>
   );
 }
@@ -45,7 +45,7 @@ export function SiteHeader() {
       <div className="site-width nav-inner">
         <Brand onClick={close} />
         <nav className="desktop-nav" aria-label={tr('Navigasi utama')}>
-          <Link to="/" hash="kalkulator">{tr('Top Up PayPal')}</Link>
+          <Link to="/" hash="kalkulator">{tr('Top Up Saldo USD')}</Link>
           {NAV.map((n) => <Link key={n.to} to={n.to} activeProps={{ className: 'nav-active' }}>{tr(n.label)}</Link>)}
         </nav>
         <div className="nav-tools">
@@ -58,12 +58,12 @@ export function SiteHeader() {
       </div>
       {open && (
         <nav className="mobile-nav" aria-label={tr('Navigasi seluler')}>
-          <Link to="/" hash="kalkulator" onClick={close}>{tr('Top Up PayPal')}</Link>
+          <Link to="/" hash="kalkulator" onClick={close}>{tr('Top Up Saldo USD')}</Link>
           {NAV.map((n) => <Link key={n.to} to={n.to} onClick={close}>{tr(n.label)}</Link>)}
-          <Link to="/berita" onClick={close}>{tr('Warta PayPal')}</Link>
+          <Link to="/berita" onClick={close}>{tr('Warta Dompet Digital USD')}</Link>
           <Link to="/tentang" onClick={close}>{tr('Tentang Kami')}</Link>
           <Link to={accountTo} onClick={close}><UserRound size={15} /> {tr(accountLabel)}</Link>
-          <a href={whatsappUrl('Halo Admin Done Cogel, saya ingin top up saldo PayPal.')} target="_blank" rel="noopener noreferrer"><MessageCircle size={15} /> {tr('Hubungi Admin')}</a>
+          <a href={whatsappUrl('Halo Admin Done Cogel, saya ingin top up saldo USD.')} target="_blank" rel="noopener noreferrer"><MessageCircle size={15} /> {tr('Hubungi Admin')}</a>
         </nav>
       )}
     </header>
@@ -76,8 +76,8 @@ export function BenefitsSection() {
     <section className="section site-width" id="keunggulan">
       <div className="section-heading">
         <span className="eyebrow">{tr('KENAPA TOP UP DI SINI')}</span>
-        <h2>{tr('Top up saldo PayPal,')} <em>{tr('tanpa ribet.')}</em></h2>
-        <p>{tr('Satu layanan, satu rate, satu alur yang jelas.')} {tr('Anda bayar Rupiah, saldo masuk ke PayPal Anda.')}</p>
+        <h2>{tr('Top up saldo USD,')} <em>{tr('tanpa ribet.')}</em></h2>
+        <p>{tr('Satu layanan, satu rate, satu alur yang jelas.')} {tr('Anda bayar Rupiah, saldo masuk ke Dompet Digital USD Anda.')}</p>
       </div>
       <div className="bento">
         {benefits.map((s, i) => (
@@ -100,14 +100,13 @@ export function TelegramSection() {
         <div>
           <span className="eyebrow">{tr('BUKTI TRANSAKSI, BUKAN SEKADAR JANJI')}</span>
           <h2>{tr('Kenali kami dari')} {tr('cerita pelanggan.')}</h2>
-          <p>{tr('Lihat testimoni dan dokumentasi transaksi Done Cogel')} {tr('langsung di Telegram kami.')}</p>
+          <p>{tr('Lihat testimoni dan dokumentasi transaksi Done Cogel')} {tr('langsung lewat WhatsApp admin.')}</p>
         </div>
         <div className="telegram-actions">
           <Button asChild variant="telegram" size="lg">
-            <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer"><Send />{tr('Lihat Testimoni Telegram')} <ArrowUpRight /></a>
+            <a href={TESTIMONI_URL} target="_blank" rel="noopener noreferrer"><Send />{tr('Lihat Testimoni via WhatsApp')} <ArrowUpRight /></a>
           </Button>
           <Button asChild variant="outline" size="lg"><Link to="/ulasan">{tr('Baca ulasan pelanggan')} <ArrowRight /></Link></Button>
-          <span className="telegram-handle"><ShieldCheck size={15} /> @paypaldonecogel</span>
         </div>
       </div>
     </section>
@@ -121,15 +120,14 @@ export function SiteFooter() {
       <div className="site-width footer-grid">
         <div>
           <Brand />
-          <p>{tr('Jasa top up saldo PayPal')} {tr('cepat, mudah, dan terpercaya.')}</p>
+          <p>{tr('Jasa top up saldo USD')} {tr('cepat, mudah, dan terpercaya.')}</p>
           <div className="footer-social">
-            <a aria-label="Telegram Done Cogel" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer"><Send size={18} /></a>
             <a aria-label="WhatsApp Done Cogel" href={whatsappUrl('Halo Admin Done Cogel')} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} /></a>
           </div>
         </div>
         <div>
           <h4>{tr('Layanan')}</h4>
-          <Link to="/" hash="kalkulator">{tr('Top Up Saldo PayPal')}</Link>
+          <Link to="/" hash="kalkulator">{tr('Top Up Saldo USD')}</Link>
           <Link to="/jasa-bayar">{tr('Jasa Bayar Belanja')}</Link>
           <Link to="/lacak">{tr('Lacak Pesanan')}</Link>
           <Link to="/ulasan">{tr('Ulasan Pelanggan')}</Link>
@@ -140,7 +138,7 @@ export function SiteFooter() {
           <Link to="/blog">{tr('Blog Edukasi')}</Link>
           <Link to="/panduan">{tr('Panduan')}</Link>
           <Link to="/tutorial">{tr('Tutorial')}</Link>
-          <Link to="/berita">{tr('Warta PayPal')}</Link>
+          <Link to="/berita">{tr('Warta Dompet Digital USD')}</Link>
           <Link to="/faq">{tr('FAQ & Ketentuan')}</Link>
         </div>
         <div>
@@ -154,7 +152,7 @@ export function SiteFooter() {
       </div>
       <div className="site-width footer-bottom">
         <span>© {new Date().getFullYear()} {tr('Done Cogel. Hak cipta dilindungi.')}</span>
-        <span>{tr('Layanan independen. Tidak berafiliasi dengan PayPal.')}</span>
+        <span>{tr('Layanan independen. Tidak berafiliasi dengan penyedia dompet digital mana pun.')}</span>
       </div>
     </footer>
   );
