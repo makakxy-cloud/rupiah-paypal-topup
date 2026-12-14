@@ -1,13 +1,13 @@
 import { usePreferences } from '@/components/preferences';
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowRight, ArrowUpRight, Search, Send, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Search, Send, ShieldCheck, ShoppingBag, Zap } from 'lucide-react';
 import { ArticleCard } from '@/components/content-page';
 import { blogArticles } from '@/lib/articles';
 import { SITE_URL } from '@/lib/metadata';
 import { Button } from '@/components/ui/button';
 import { BenefitsSection, TelegramSection } from '@/components/site';
-import { Calculator } from '@/components/calculator';
-import { TopupFlow } from '@/components/topup-flow';
+import { ConvertCalculator } from '@/components/convert-calculator';
+import { ConvertFlow } from '@/components/convert-flow';
 import { TESTIMONI_URL, rupiah } from '@/lib/paypal';
 import { useRates } from '@/lib/rates';
 import content from '@/data/source-content.json';
@@ -15,25 +15,25 @@ import content from '@/data/source-content.json';
 export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
-      { title: 'Jasa Top Up Saldo USD, Convert & Jasa Bayar — JasaTopPay' },
+      { title: 'Jasa Bayar & Jasa Convert PayPal Terpercaya — JasaTopPay' },
       {
         name: 'description',
         content:
-          'Jasa top up saldo USD rate Rp 18.500 per USD, jasa convert saldo USD ke Rupiah, dan jasa bayar belanja luar negeri. Bayar lewat BCA, Mandiri, BRI, DANA, OVO, atau GoPay dalam 5–15 menit.',
+          'Jasa Bayar belanja website luar negeri dan Jasa Convert saldo PayPal ke Rupiah terpercaya. Cairkan atau bayar lewat BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay dalam 5–15 menit.',
       },
       {
         name: 'keywords',
         content:
-          'jasa top up saldo usd, top up saldo usd, isi saldo usd, beli saldo usd, jasa bayar, jasa bayar belanja, jasa convert saldo usd, convert saldo usd ke rupiah, top up saldo usd via dana, top up saldo usd via bca, jasatoppay, done cogel',
+          'jasa bayar, jasa bayar paypal, jasa bayar belanja luar negeri, jasa convert paypal, convert paypal ke rupiah, cairkan saldo paypal, jasatoppay, done cogel',
       },
-      { property: 'og:title', content: 'Jasa Top Up Saldo USD, Convert & Jasa Bayar — JasaTopPay' },
+      { property: 'og:title', content: 'Jasa Bayar & Jasa Convert PayPal Terpercaya — JasaTopPay' },
       {
         property: 'og:description',
         content:
-          'Top up saldo USD rate Rp 18.500/USD, convert saldo USD ke Rupiah, dan jasa bayar belanja website luar negeri lewat bank lokal & e-wallet.',
+          'Jasa Bayar belanja website luar negeri dan Jasa Convert saldo PayPal ke Rupiah lewat bank lokal & e-wallet Indonesia.',
       },
       { property: 'og:type', content: 'website' },
-      { property: 'og:url', content: 'https://jasatoppay.com' },
+      { property: 'og:url', content: `${SITE_URL}/` },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
     links: [{ rel: 'canonical', href: `${SITE_URL}/` }],
@@ -67,12 +67,12 @@ export const Route = createFileRoute('/')({
 });
 
 const ABOUT_SERVICE = [
-  { q: "Apa itu jasa saldo USD ini?", a: "JasaTopPay (Done Cogel) adalah perantara untuk pengguna Dompet Digital USD di Indonesia. Anda membayar atau menerima Rupiah lewat bank dan e-wallet lokal, sedangkan saldo USD kami kirim atau kami terima sesuai pesanan Anda." },
-  { q: "Untuk siapa layanan ini?", a: "Untuk Anda yang perlu saldo USD tetapi tidak punya kartu kredit, freelancer dan penjual yang dibayar klien luar negeri lewat Dompet Digital USD, serta pembeli yang ingin berbelanja di website luar negeri." },
-  { q: "Apa saja yang bisa dibantu?", a: "Top up mengisi saldo USD Anda. Convert mengubah saldo USD menjadi Rupiah di rekening atau e-wallet. Jasa Bayar Belanja berarti admin membayarkan belanja Anda di website luar negeri." },
-  { q: "Bagaimana transaksinya berjalan?", a: "Anda menghitung total di kalkulator, membuat pesanan, lalu mengonfirmasi ke admin lewat WhatsApp. Setiap pesanan mendapat ID transaksi sehingga statusnya bisa dipantau di halaman Lacak Pesanan." },
-  { q: "Apa yang tidak pernah kami minta?", a: "Kami tidak pernah meminta kata sandi, kode OTP, atau akses masuk ke akun Dompet Digital USD Anda. Yang dibutuhkan hanya email Dompet Digital USD tujuan dan data pembayaran Anda." },
-  { q: "Apakah ini layanan resmi penyedia dompet digital?", a: "Bukan. Ini layanan independen yang tidak terafiliasi, tidak disponsori, dan tidak didukung oleh penyedia dompet digital mana pun." },
+  { q: 'Apa itu Jasa Bayar & Convert PayPal ini?', a: 'JasaTopPay (Done Cogel) membantu Anda bertransaksi lewat PayPal di Indonesia: Jasa Bayar untuk checkout belanja di website luar negeri, dan Jasa Convert untuk mencairkan saldo PayPal ke rekening bank atau e-wallet lokal.' },
+  { q: 'Untuk siapa layanan ini?', a: 'Untuk pembeli yang ingin berbelanja atau berlangganan aplikasi di website luar negeri tanpa kartu kredit, serta freelancer dan penjual yang menerima bayaran PayPal dari klien luar negeri.' },
+  { q: 'Apa saja yang bisa dibantu?', a: 'Jasa Bayar Belanja berarti admin membayarkan pesanan Anda di marketplace, aplikasi, kursus, atau invoice luar negeri. Jasa Convert mengubah saldo PayPal menjadi Rupiah di BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay, atau ShopeePay.' },
+  { q: 'Bagaimana transaksinya berjalan?', a: 'Untuk Convert, Anda hitung di kalkulator, buat pesanan, dan konfirmasi via WhatsApp (wajib kirim via Teman & Keluarga). Untuk Jasa Bayar, cukup kirim tautan produk/tagihan ke admin via WhatsApp.' },
+  { q: 'Apa yang tidak pernah kami minta?', a: 'Kami tidak pernah meminta kata sandi, kode OTP, atau akses masuk ke akun PayPal maupun akun toko Anda.' },
+  { q: 'Apakah ini layanan resmi PayPal?', a: 'Bukan. Ini layanan independen yang tidak terafiliasi, tidak disponsori, dan tidak didukung oleh PayPal. PayPal adalah merek dagang milik PayPal, Inc.' },
 ];
 
 function Home() {
@@ -88,25 +88,28 @@ function Home() {
         </div>
         <div className="site-width hero-grid">
           <div className="hero-copy">
-            <span className="hero-badge"><ShieldCheck size={14} />{tr("JASA TOP UP SALDO USD TERPERCAYA")}</span>
-            <h1>{tr("Top up saldo USD.")} <em>{tr("Cepat. Mudah.")} {tr("Terpercaya.")}</em></h1>
-            <p>{tr("Isi saldo USD Anda dengan rate Rp 18.500 per USD. Bayar pakai transfer bank atau e-wallet lokal, saldo dikirim langsung ke email Dompet Digital USD Anda.")}</p>
+            <span className="hero-badge"><ShieldCheck size={14} />{tr('JASA BAYAR & JASA CONVERT PAYPAL TERPERCAYA')}</span>
+            <h1>{tr('Jasa Bayar & Convert PayPal.')} <em>{tr('Cepat. Mudah.')} {tr('Terpercaya.')}</em></h1>
+            <p>{tr('Layanan Jasa Bayar belanja website luar negeri dan Jasa Convert saldo PayPal ke Rupiah. Proses 5–15 menit lewat bank lokal & e-wallet Indonesia.')}</p>
             <dl className="hero-stats">
-              <div><dt>{tr("Rate top up")}</dt><dd>{rupiah(rates.topup_rate)}<small>/ USD</small></dd></div>
-              <div><dt>{tr("Proses")}</dt><dd>5–15<small>{tr("menit")}</small></dd></div>
-              <div><dt>{tr("Metode bayar")}</dt><dd>8<small>{tr("bank & e-wallet")}</small></dd></div>
+              <div><dt>{tr('Rate convert < $100')}</dt><dd>{rupiah(rates.convert_rate_small)}<small>/ USD</small></dd></div>
+              <div><dt>{tr('Proses')}</dt><dd>5–15<small>{tr('menit')}</small></dd></div>
+              <div><dt>{tr('Bank & e-wallet')}</dt><dd>8<small>{tr('tujuan cair')}</small></dd></div>
             </dl>
             <div className="hero-actions">
               <Button asChild size="lg" variant="outline">
-                <a href={TESTIMONI_URL} target="_blank" rel="noopener noreferrer"><Send />{tr("Lihat Testimoni")} <ArrowUpRight /></a>
+                <Link to="/jasa-bayar"><ShoppingBag />{tr('Jasa Bayar Belanja')} <ArrowRight /></Link>
               </Button>
-              <Button asChild size="lg" variant="ghost"><Link to="/lacak"><Search />{tr("Lacak Pesanan")}</Link></Button>
+              <Button asChild size="lg" variant="outline">
+                <a href={TESTIMONI_URL} target="_blank" rel="noopener noreferrer"><Send />{tr('Lihat Testimoni')} <ArrowUpRight /></a>
+              </Button>
+              <Button asChild size="lg" variant="ghost"><Link to="/lacak"><Search />{tr('Lacak Pesanan')}</Link></Button>
             </div>
           </div>
-          <Calculator />
+          <ConvertCalculator />
         </div>
         <div className="site-width payment-strip">
-          <span>{tr("Bayar top up lewat bank")} {tr("dan e-wallet favorit Anda")}</span>
+          <span>{tr('Pembayaran Jasa Bayar & pencairan Convert lewat bank')} {tr('dan e-wallet favorit Anda')}</span>
           <ul className="payment-logos">
             {['BCA', 'Mandiri', 'BNI', 'BRI', 'DANA', 'OVO', 'GoPay', 'ShopeePay'].map((m) => <li key={m}>{m}</li>)}
           </ul>
@@ -117,33 +120,28 @@ function Home() {
 
       <section className="section site-width" aria-labelledby="services-title">
         <div className="section-heading">
-          <span className="eyebrow">{tr("LAYANAN KAMI")}</span>
-          <h2 id="services-title">{tr("Tiga layanan untuk kebutuhan Dompet Digital USD Anda.")}</h2>
+          <span className="eyebrow">{tr('LAYANAN KAMI')}</span>
+          <h2 id="services-title">{tr('Dua layanan utama untuk kebutuhan PayPal Anda.')}</h2>
         </div>
         <div className="service-duo">
-          <a href="#kalkulator">
-            <h3>{tr("Top Up Saldo USD")}</h3>
-            <p>{tr("Saldo dikirim ke akun Dompet Digital USD Anda dengan rate")} {rupiah(rates.topup_rate)} {tr("per USD.")}</p>
-            <span>{tr("Top Up Saldo USD Sekarang")} <ArrowRight size={16} /></span>
-          </a>
-          <Link to="/convert">
-            <h3>{tr("Convert Saldo USD ke Rupiah")}</h3>
-            <p>{tr("Cairkan saldo USD Anda ke rekening bank lokal atau e-wallet Indonesia dalam 5–15 menit.")}</p>
-            <span>{tr("Convert Saldo USD Sekarang")} <ArrowRight size={16} /></span>
-          </Link>
           <Link to="/jasa-bayar">
-            <h3>{tr("Jasa Bayar Belanja")}</h3>
-            <p>{tr("Admin membayarkan belanja Anda di website luar negeri. Cukup kirim tautannya.")}</p>
-            <span>{tr("Lihat Jasa Bayar")} <ArrowRight size={16} /></span>
+            <h3>{tr('Jasa Bayar Belanja Luar Negeri')}</h3>
+            <p>{tr('Admin membayarkan belanja Anda di website luar negeri (eBay, Amazon, langganan aplikasi, kursus, invoice). Cukup kirim tautannya.')}</p>
+            <span>{tr('Lihat Jasa Bayar')} <ArrowRight size={16} /></span>
+          </Link>
+          <Link to="/convert">
+            <h3>{tr('Jasa Convert PayPal ke Rupiah')}</h3>
+            <p>{tr('Cairkan saldo PayPal Anda ke rekening bank lokal atau e-wallet Indonesia dalam 5–15 menit.')}</p>
+            <span>{tr('Convert PayPal Sekarang')} <ArrowRight size={16} /></span>
           </Link>
         </div>
       </section>
 
       <section className="section site-width" aria-labelledby="about-service-title">
         <div className="section-heading">
-          <span className="eyebrow">{tr("TENTANG LAYANAN")}</span>
-          <h2 id="about-service-title">{tr("Penjelasan tentang jasa saldo USD ini.")}</h2>
-          <p>{tr("Hal yang perlu Anda ketahui sebelum memakai layanan kami.")}</p>
+          <span className="eyebrow">{tr('TENTANG LAYANAN')}</span>
+          <h2 id="about-service-title">{tr('Penjelasan tentang jasa PayPal ini.')}</h2>
+          <p>{tr('Hal yang perlu Anda ketahui sebelum memakai layanan kami.')}</p>
         </div>
         <div className="explain-grid">
           {ABOUT_SERVICE.map((item, i) => (
@@ -156,17 +154,17 @@ function Home() {
         </div>
       </section>
 
-      <TopupFlow />
+      <ConvertFlow />
 
       <TelegramSection />
 
       <section className="section site-width">
         <div className="section-heading section-heading-row">
           <div>
-            <span className="eyebrow">{tr("BLOG & PANDUAN")}</span>
-            <h2>{tr("Pelajari sebelum top up.")}</h2>
+            <span className="eyebrow">{tr('BLOG & PANDUAN')}</span>
+            <h2>{tr('Pelajari sebelum bertransaksi.')}</h2>
           </div>
-          <Button asChild variant="outline"><Link to="/blog">{tr("Semua artikel")} <ArrowRight /></Link></Button>
+          <Button asChild variant="outline"><Link to="/blog">{tr('Semua artikel')} <ArrowRight /></Link></Button>
         </div>
         <div className="article-grid">
           {blogArticles.slice(0, 6).map((a) => <ArticleCard key={a.slug} article={a} />)}
@@ -175,8 +173,8 @@ function Home() {
 
       <section className="section site-width faq-preview">
         <div className="section-heading">
-          <span className="eyebrow">{tr("PERTANYAAN UMUM")}</span>
-          <h2>{tr("Masih ada yang ingin ditanyakan?")}</h2>
+          <span className="eyebrow">{tr('PERTANYAAN UMUM')}</span>
+          <h2>{tr('Masih ada yang ingin ditanyakan?')}</h2>
         </div>
         <div className="faq-list">
           {content.faqItems.slice(0, 4).map((f) => (
@@ -186,17 +184,17 @@ function Home() {
             </details>
           ))}
         </div>
-        <Button asChild variant="link"><Link to="/faq">{tr("Lihat semua FAQ")} <ArrowRight /></Link></Button>
+        <Button asChild variant="link"><Link to="/faq">{tr('Lihat semua FAQ')} <ArrowRight /></Link></Button>
       </section>
 
       <section className="site-width">
         <div className="cta-band">
           <div>
             <Zap size={22} />
-            <h2>{tr("Siap mengisi saldo USD Anda?")}</h2>
-            <p>{tr("Hitung total, buat pesanan, dan pantau prosesnya sampai saldo masuk.")}</p>
+            <h2>{tr('Butuh Jasa Bayar atau Convert PayPal?')}</h2>
+            <p>{tr('Pilih layanan yang Anda butuhkan, buat pesanan, dan pantau prosesnya hingga selesai.')}</p>
           </div>
-          <Button asChild size="lg"><a href="#kalkulator">{tr("Top Up Saldo USD Sekarang")} <ArrowRight /></a></Button>
+          <Button asChild size="lg"><Link to="/jasa-bayar">{tr('Pakai Jasa Bayar')} <ArrowRight /></Link></Button>
         </div>
       </section>
     </>
