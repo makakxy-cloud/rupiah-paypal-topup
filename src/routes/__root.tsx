@@ -84,28 +84,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
-        title: "JasaTopPay — Jasa Top Up Saldo USD, Convert & Jasa Bayar",
+        title: "Jasa Bayar & Jasa Convert PayPal Terpercaya — JasaTopPay",
       },
       {
         name: "description",
         content:
-          "Jasa top up saldo USD rate Rp 18.500/USD, jasa convert saldo USD ke Rupiah, dan jasa bayar belanja website luar negeri. Bayar via BCA, Mandiri, BRI, DANA, OVO, GoPay. Proses 5–15 menit.",
+          "Layanan Jasa Bayar belanja website luar negeri dan Jasa Convert saldo PayPal ke Rupiah terpercaya. Cair via BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay, ShopeePay. Proses 5–15 menit.",
       },
       {
         name: "keywords",
         content:
-          "jasa top up saldo usd, top up saldo usd, isi saldo usd, jasa bayar, jasa bayar belanja luar negeri, jasa convert saldo usd, convert saldo usd ke rupiah, top up saldo usd via dana, top up saldo usd via bca, jasatoppay, done cogel",
+          "jasa bayar, jasa bayar paypal, jasa bayar belanja luar negeri, jasa convert paypal, convert paypal ke rupiah, cairkan saldo paypal, jasatoppay, done cogel",
       },
       { name: "author", content: "JasaTopPay (Done Cogel)" },
       { property: "og:site_name", content: "JasaTopPay — Done Cogel" },
       {
         property: "og:title",
-        content: "JasaTopPay — Jasa Top Up Saldo USD, Convert & Jasa Bayar",
+        content: "Jasa Bayar & Jasa Convert PayPal Terpercaya — JasaTopPay",
       },
       {
         property: "og:description",
         content:
-          "Jasa top up saldo USD, convert saldo USD ke Rupiah, dan jasa bayar website luar negeri lewat bank lokal & e-wallet.",
+          "Jasa bayar belanja website luar negeri dan jasa convert saldo PayPal ke Rupiah lewat bank lokal & e-wallet Indonesia.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -136,7 +136,7 @@ function RootShell({ children }: { children: ReactNode }) {
     "url": "https://jasatoppay.com",
     "logo": "https://jasatoppay.com/favicon.svg",
     "description":
-      "Jasa top up saldo USD, jasa convert saldo USD ke Rupiah, dan jasa bayar belanja luar negeri di Indonesia melalui bank lokal dan e-wallet.",
+      "Layanan Jasa Bayar belanja website luar negeri dan Jasa Convert saldo PayPal ke Rupiah di Indonesia melalui bank lokal dan e-wallet.",
     "telephone": "+6288274325328",
     "email": "support@donecogel.com",
     "openingHoursSpecification": [
@@ -158,33 +158,24 @@ function RootShell({ children }: { children: ReactNode }) {
     "paymentAccepted": "Bank Transfer, BCA, Mandiri, BNI, BRI, DANA, GoPay, OVO, ShopeePay",
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Layanan Jasa Saldo USD JasaTopPay",
+      "name": "Layanan Jasa Bayar & Jasa Convert PayPal JasaTopPay",
       "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Jasa Top Up Saldo USD",
-            "url": "https://jasatoppay.com/",
-            "description": "Pengisian saldo USD dengan pembayaran Rupiah lewat bank lokal dan e-wallet, proses 5–15 menit.",
-          },
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Jasa Convert Saldo USD ke Rupiah",
-            "url": "https://jasatoppay.com/convert",
-            "description": "Pencairan saldo USD ke rekening bank lokal dan e-wallet Indonesia.",
-          },
-        },
         {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
             "name": "Jasa Bayar Belanja Website Luar Negeri",
             "url": "https://jasatoppay.com/jasa-bayar",
-            "description": "Pembayaran belanja eBay, Amazon, langganan aplikasi, kursus online, dan invoice luar negeri.",
+            "description": "Pembayaran belanja eBay, Amazon, langganan aplikasi, kursus online, dan invoice luar negeri via PayPal.",
+          },
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Jasa Convert PayPal ke Rupiah",
+            "url": "https://jasatoppay.com/convert",
+            "description": "Pencairan saldo PayPal ke rekening bank lokal dan e-wallet Indonesia.",
           },
         },
       ],
